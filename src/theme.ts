@@ -4,14 +4,16 @@ const ACCENT = '#C8FF00';
 
 const baseTypography = {
   fontFamily: '"Syne", "Inter", sans-serif',
+  htmlFontSize: 16,
+  fontSize: 14,
   h1: { fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1 },
   h2: { fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.05 },
   h3: { fontWeight: 700, letterSpacing: '-0.02em' },
   h4: { fontWeight: 700, letterSpacing: '-0.01em' },
   h5: { fontWeight: 600, letterSpacing: '-0.005em' },
   h6: { fontWeight: 600 },
-  body1: { fontFamily: '"Inter", sans-serif', fontWeight: 400, letterSpacing: '0', lineHeight: 1.7 },
-  body2: { fontFamily: '"Inter", sans-serif', fontWeight: 400, lineHeight: 1.6 },
+  body1: { fontFamily: '"Inter", sans-serif', fontWeight: 400, letterSpacing: '0', lineHeight: 1.7, fontSize: '0.95rem' },
+  body2: { fontFamily: '"Inter", sans-serif', fontWeight: 400, lineHeight: 1.6, fontSize: '0.875rem' },
   caption: { fontFamily: '"Inter", sans-serif', fontWeight: 400 },
   overline: { fontFamily: '"Syne", sans-serif', fontWeight: 600, letterSpacing: '0.15em' },
   button: {

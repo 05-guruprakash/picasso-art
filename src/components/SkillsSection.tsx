@@ -7,6 +7,7 @@ import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
 import BrushOutlinedIcon from '@mui/icons-material/BrushOutlined';
 import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined';
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
+import TranslateIcon from '@mui/icons-material/Translate';
 import MarqueeStrip from './MarqueeStrip';
 import SplitText from './SplitText';
 
@@ -53,6 +54,12 @@ const skillCategories = [
   },
 ];
 
+const spokenLanguages = [
+  { lang: 'Tamil', level: 'Native', pct: 100 },
+  { lang: 'English', level: 'Professional', pct: 85 },
+  { lang: 'Hindi', level: 'Conversational', pct: 45 },
+];
+
 export default function SkillsSection() {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: '-100px' });
@@ -71,7 +78,6 @@ export default function SkillsSection() {
         bgcolor: (t) => (t.palette.mode === 'dark' ? '#080808' : '#F0F0ED'),
       }}
     >
-      {/* Background grid */}
       <Box
         aria-hidden="true"
         sx={{
@@ -85,7 +91,6 @@ export default function SkillsSection() {
         }}
       />
 
-      {/* Parallax background accent */}
       <motion.div
         style={{
           position: 'absolute',
@@ -105,8 +110,7 @@ export default function SkillsSection() {
         />
       </motion.div>
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 3, md: 6 }, position: 'relative', zIndex: 1 }}>
-        {/* Section header */}
+      <Box sx={{ maxWidth: 1280, mx: 'auto', px: { xs: 3, md: 6 }, position: 'relative', zIndex: 1 }}>
         <Box sx={{ mb: { xs: 8, md: 12 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -131,8 +135,8 @@ export default function SkillsSection() {
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '2rem', sm: '2.5rem', md: '4rem' },
-                lineHeight: 1,
+                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                lineHeight: 1.1,
                 letterSpacing: '-0.03em',
               }}
             >
@@ -150,7 +154,7 @@ export default function SkillsSection() {
                 mx: 'auto',
                 color: 'text.secondary',
                 fontFamily: '"Inter", sans-serif',
-                fontSize: '0.95rem',
+                fontSize: '0.9rem',
                 lineHeight: 1.7,
               }}
             >
@@ -159,7 +163,6 @@ export default function SkillsSection() {
           </motion.div>
         </Box>
 
-        {/* Marquee strips */}
         <Box
           sx={{
             mb: { xs: 8, md: 12 },
@@ -183,12 +186,13 @@ export default function SkillsSection() {
           ))}
         </Box>
 
-        {/* Skill categories grid */}
+        {/* Skill categories grid — equal height cards */}
         <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
             gap: { xs: 2, md: 2.5 },
+            mb: { xs: 4, md: 6 },
           }}
         >
           {skillCategories.map((cat, i) => (
@@ -198,9 +202,13 @@ export default function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1, type: 'tween' }}
+              style={{ height: '100%' }}
             >
               <Box
                 sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
                   p: { xs: 2.5, md: 3 },
                   bgcolor: 'background.paper',
                   border: '1px solid',
@@ -228,7 +236,7 @@ export default function SkillsSection() {
                     {cat.title}
                   </Typography>
                 </Stack>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, flex: 1 }}>
                   {cat.items.map((skill) => (
                     <Typography
                       key={skill}
@@ -247,6 +255,69 @@ export default function SkillsSection() {
             </motion.div>
           ))}
         </Box>
+
+        {/* Spoken languages — themed card, matches skill cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3, type: 'tween' }}
+        >
+          <Box
+            sx={{
+              p: { xs: 2.5, md: 3.5 },
+              bgcolor: 'background.paper',
+              border: '1px solid',
+              borderColor: 'divider',
+              borderRadius: 3,
+            }}
+          >
+            <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 3 }}>
+              <TranslateIcon sx={{ fontSize: 20, color: ACCENT }} />
+              <Typography
+                sx={{
+                  color: ACCENT,
+                  letterSpacing: '0.08em',
+                  fontSize: '0.65rem',
+                  fontWeight: 700,
+                  fontFamily: '"Inter", sans-serif',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Languages
+              </Typography>
+            </Stack>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
+                gap: { xs: 2, sm: 4 },
+              }}
+            >
+              {spokenLanguages.map(({ lang, level, pct }) => (
+                <Box key={lang}>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.75 }}>
+                    <Typography sx={{ fontWeight: 600, fontFamily: '"Inter", sans-serif', fontSize: '0.85rem' }}>
+                      {lang}
+                    </Typography>
+                    <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.75rem' }}>
+                      {level}
+                    </Typography>
+                  </Stack>
+                  <Box sx={{ height: 3, bgcolor: 'divider', borderRadius: 100, overflow: 'hidden' }}>
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${pct}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: 0.3, type: 'tween' }}
+                      style={{ height: '100%', background: ACCENT, borderRadius: 100 }}
+                    />
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        </motion.div>
       </Box>
     </Box>
   );

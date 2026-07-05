@@ -72,6 +72,8 @@ export default function App() {
         <Box
           sx={{
             minHeight: '100vh',
+            width: '100%',
+            overflowX: 'hidden',
             bgcolor: 'background.default',
             color: 'text.primary',
             position: 'relative',
@@ -81,7 +83,7 @@ export default function App() {
           <CustomCursor />
           <ScrollProgress />
           <Navbar />
-          <Box component="main" sx={{ position: 'relative', zIndex: 1 }}>
+          <Box component="main" sx={{ position: 'relative', zIndex: 1, width: '100%', overflowX: 'hidden' }}>
             <Hero />
             <AboutSection />
             <ProjectsSection />

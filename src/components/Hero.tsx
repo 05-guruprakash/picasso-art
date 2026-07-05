@@ -54,7 +54,6 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* Grid background */}
       <Box
         aria-hidden="true"
         sx={{
@@ -69,7 +68,6 @@ export default function Hero() {
         }}
       />
 
-      {/* Floating accent shape - parallax */}
       <motion.div
         style={{
           position: 'absolute',
@@ -90,7 +88,6 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Status badge */}
       <Box
         sx={{
           position: 'absolute',
@@ -125,7 +122,6 @@ export default function Hero() {
         </motion.div>
       </Box>
 
-      {/* Main name - parallax layer */}
       <motion.div style={{ y: nameY, opacity: opacityFade, position: 'relative', zIndex: 1 }}>
         <Box sx={{ overflow: 'hidden' }}>
           <motion.div
@@ -138,8 +134,8 @@ export default function Hero() {
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '14vw', sm: '11vw', md: '9vw', lg: '8vw' },
-                lineHeight: 0.88,
+                fontSize: { xs: '3.2rem', sm: '4.5rem', md: '6rem', lg: '7rem' },
+                lineHeight: 0.95,
                 letterSpacing: '-0.03em',
                 color: 'text.primary',
                 userSelect: 'none',
@@ -161,8 +157,8 @@ export default function Hero() {
                 sx={{
                   fontFamily: '"Syne", sans-serif',
                   fontWeight: 800,
-                  fontSize: { xs: '14vw', sm: '11vw', md: '9vw', lg: '8vw' },
-                  lineHeight: 0.88,
+                  fontSize: { xs: '3.2rem', sm: '4.5rem', md: '6rem', lg: '7rem' },
+                  lineHeight: 0.95,
                   letterSpacing: '-0.03em',
                   color: 'transparent',
                   WebkitTextStroke: (t) => `1.5px ${t.palette.text.primary}`,
@@ -176,7 +172,6 @@ export default function Hero() {
         </Box>
       </motion.div>
 
-      {/* Subtitle area - parallax layer */}
       <motion.div style={{ y: subY, opacity: opacityFade, position: 'relative', zIndex: 1 }}>
         <Box
           sx={{
@@ -194,7 +189,6 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.7 }}
             >
-              {/* Quick info tags */}
               <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2.5 }}>
                 <Chip
                   icon={<LocationOnOutlinedIcon sx={{ fontSize: '14px !important' }} />}

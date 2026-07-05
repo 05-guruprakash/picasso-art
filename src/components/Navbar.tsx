@@ -50,7 +50,6 @@ function ThemeToggle() {
         color: 'text.primary',
         cursor: 'none',
         transition: 'border-color 0.2s, background 0.2s',
-        '&:hover': { borderColor: ACCENT, bgcolor: 'rgba(200,255,0,0.05)' },
       }}
     >
       <AnimatePresence mode="wait">
@@ -106,31 +105,15 @@ export default function Navbar() {
           transition: 'background 0.4s, border-color 0.4s, backdrop-filter 0.4s',
         }}
       >
-        <Typography
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          sx={{
-            fontFamily: '"Syne", sans-serif',
-            fontWeight: 800,
-            fontSize: '1.1rem',
-            letterSpacing: '-0.03em',
-            color: 'text.primary',
-            cursor: 'none',
-            userSelect: 'none',
-            '&:hover': { color: ACCENT },
-            transition: 'color 0.2s',
-          }}
-        >
-          GP
-        </Typography>
+        <Box sx={{ width: 38 }} />
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 4 } }}>
-          {/* Desktop nav */}
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3 }}>
-            {NAV_ITEMS.map(({ label, id }) => (
+            {NAV_ITEMS.map((item) => (
               <Box
-                key={id}
+                key={item.id}
                 component="button"
-                onClick={() => scrollTo(id)}
+                onClick={() => scrollTo(item.id)}
                 sx={{
                   bgcolor: 'transparent',
                   border: 'none',
@@ -140,15 +123,13 @@ export default function Navbar() {
                   fontSize: '0.9rem',
                   cursor: 'none',
                   transition: 'color 0.2s',
-                  '&:hover': { color: 'text.primary' },
                 }}
               >
-                {label}
+                {item.label}
               </Box>
             ))}
           </Box>
 
-          {/* Mobile menu button */}
           <IconButton
             onClick={() => setDrawerOpen(true)}
             sx={{
@@ -158,7 +139,6 @@ export default function Navbar() {
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: 2,
-              '&:hover': { borderColor: ACCENT, bgcolor: 'rgba(200,255,0,0.05)' },
             }}
           >
             <MenuIcon sx={{ fontSize: 20 }} />
@@ -168,7 +148,6 @@ export default function Navbar() {
         </Box>
       </Box>
 
-      {/* Mobile drawer */}
       <Drawer
         anchor="right"
         open={drawerOpen}
@@ -201,7 +180,6 @@ export default function Navbar() {
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: 2,
-              '&:hover': { borderColor: ACCENT },
             }}
           >
             <CloseIcon sx={{ fontSize: 20 }} />
@@ -211,24 +189,23 @@ export default function Navbar() {
         <Divider />
 
         <List sx={{ px: 2, py: 3 }}>
-          {NAV_ITEMS.map(({ label, id }, index) => (
+          {NAV_ITEMS.map((item, index) => (
             <motion.div
-              key={id}
+              key={item.id}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.05, duration: 0.3 }}
             >
               <ListItem disablePadding>
                 <ListItemButton
-                  onClick={() => scrollTo(id)}
+                  onClick={() => scrollTo(item.id)}
                   sx={{
                     borderRadius: 2,
                     py: 2,
-                    '&:hover': { bgcolor: 'rgba(200,255,0,0.08)' },
                   }}
                 >
                   <ListItemText
-                    primary={label}
+                    primary={item.label}
                     primaryTypographyProps={{
                       sx: {
                         fontFamily: '"Syne", sans-serif',
@@ -271,8 +248,6 @@ export default function Navbar() {
                 textDecoration: 'none',
                 fontFamily: '"Inter", sans-serif',
                 fontSize: '0.9rem',
-                transition: 'color 0.2s',
-                '&:hover': { color: ACCENT },
               }}
             >
               <EmailOutlinedIcon sx={{ fontSize: 18 }} />
@@ -291,8 +266,6 @@ export default function Navbar() {
                 textDecoration: 'none',
                 fontFamily: '"Inter", sans-serif',
                 fontSize: '0.9rem',
-                transition: 'color 0.2s',
-                '&:hover': { color: ACCENT },
               }}
             >
               <LinkedInIcon sx={{ fontSize: 18 }} />
@@ -311,8 +284,6 @@ export default function Navbar() {
                 textDecoration: 'none',
                 fontFamily: '"Inter", sans-serif',
                 fontSize: '0.9rem',
-                transition: 'color 0.2s',
-                '&:hover': { color: ACCENT },
               }}
             >
               <GitHubIcon sx={{ fontSize: 18 }} />

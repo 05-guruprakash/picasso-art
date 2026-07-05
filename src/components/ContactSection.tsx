@@ -45,7 +45,6 @@ export default function ContactSection() {
         py: { xs: 10, md: 16 },
       }}
     >
-      {/* Background accent - parallax */}
       <motion.div
         style={{
           position: 'absolute',
@@ -58,7 +57,6 @@ export default function ContactSection() {
         }}
       />
 
-      {/* Grid background */}
       <Box
         aria-hidden="true"
         sx={{
@@ -72,8 +70,7 @@ export default function ContactSection() {
         }}
       />
 
-      <Box sx={{ maxWidth: 1200, mx: 'auto', width: '100%', position: 'relative', zIndex: 1 }}>
-        {/* Main CTA */}
+      <Box sx={{ maxWidth: 1280, mx: 'auto', width: '100%', position: 'relative', zIndex: 1 }}>
         <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 10 } }}>
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -98,8 +95,8 @@ export default function ContactSection() {
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '2.5rem', sm: '3.5rem', md: '5rem', lg: '6rem' },
-                lineHeight: 0.95,
+                fontSize: { xs: '2rem', sm: '2.75rem', md: '3.75rem', lg: '4.25rem' },
+                lineHeight: 1,
                 letterSpacing: '-0.03em',
                 mb: 4,
               }}
@@ -115,7 +112,7 @@ export default function ContactSection() {
             <Typography
               sx={{
                 color: 'text.secondary',
-                fontSize: { xs: '0.95rem', md: '1.1rem' },
+                fontSize: { xs: '0.9rem', md: '1rem' },
                 maxWidth: 550,
                 mx: 'auto',
                 lineHeight: 1.7,
@@ -127,7 +124,6 @@ export default function ContactSection() {
               If you have an opportunity or just want to chat about tech, I'd love to hear from you.
             </Typography>
 
-            {/* Quick info chips */}
             <Stack
               direction="row"
               spacing={1.5}
@@ -166,7 +162,6 @@ export default function ContactSection() {
               />
             </Stack>
 
-            {/* Email CTA */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
@@ -181,12 +176,12 @@ export default function ContactSection() {
                     alignItems: 'center',
                     gap: 2,
                     px: { xs: 3, md: 5 },
-                    py: { xs: 1.75, md: 2.5 },
+                    py: { xs: 1.75, md: 2.25 },
                     bgcolor: ACCENT,
                     color: '#0A0A0A',
                     fontFamily: '"Syne", sans-serif',
                     fontWeight: 800,
-                    fontSize: { xs: '0.9rem', md: '1rem' },
+                    fontSize: { xs: '0.85rem', md: '0.95rem' },
                     textDecoration: 'none',
                     borderRadius: 100,
                     transition: 'transform 0.3s, box-shadow 0.3s',
@@ -205,7 +200,6 @@ export default function ContactSection() {
           </motion.div>
         </Box>
 
-        {/* Social links */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -254,7 +248,6 @@ export default function ContactSection() {
           </Stack>
         </motion.div>
 
-        {/* Footer */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}

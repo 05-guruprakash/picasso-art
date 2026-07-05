@@ -50,29 +50,14 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             gap: 4,
           }}
         >
-          {/* Logo animation */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Typography
-              sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '3rem', md: '5rem' },
-                letterSpacing: '-0.04em',
-                color: 'text.primary',
-              }}
-            >
-              G
-              <Box component="span" sx={{ color: ACCENT }}>
-                P
-              </Box>
-            </Typography>
+            <Box sx={{ width: 14, height: 14, borderRadius: '50%', bgcolor: ACCENT, boxShadow: `0 0 20px ${ACCENT}` }} />
           </motion.div>
 
-          {/* Loading text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,7 +77,6 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             </Typography>
           </motion.div>
 
-          {/* Progress bar */}
           <Box
             sx={{
               width: 200,
@@ -114,7 +98,6 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             />
           </Box>
 
-          {/* Percentage */}
           <Typography
             variant="caption"
             sx={{
@@ -127,7 +110,6 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             {Math.min(Math.round(progress), 100)}%
           </Typography>
 
-          {/* Decorative elements */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.15 }}

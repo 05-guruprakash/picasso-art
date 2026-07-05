@@ -3,10 +3,10 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import StarIcon from '@mui/icons-material/Star';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import SportsBasketballOutlinedIcon from '@mui/icons-material/SportsBasketballOutlined';
 import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
@@ -47,7 +47,7 @@ function AnimatedNumber({ value, suffix = '', prefix = '' }: { value: number; su
       sx={{
         fontFamily: '"Syne", sans-serif',
         fontWeight: 800,
-        fontSize: { xs: '2.75rem', md: '4rem' },
+        fontSize: { xs: '2rem', md: '2.75rem' },
         lineHeight: 0.9,
         letterSpacing: '-0.04em',
       }}
@@ -57,28 +57,21 @@ function AnimatedNumber({ value, suffix = '', prefix = '' }: { value: number; su
   );
 }
 
+// Gold medal moved to 4th slot (least emphasis position, no longer leading stat)
 const achievements = [
-  {
-    stat: 96.52,
-    suffix: '%',
-    label: 'Gold Medal',
-    detail: 'Highest rank in Diploma program',
-    icon: <EmojiEventsIcon sx={{ fontSize: 32 }} />,
-    color: '#F59E0B',
-  },
   {
     stat: 1,
     prefix: '#',
     label: 'Tournament Winner',
     detail: 'College-wide competition',
-    icon: <MilitaryTechIcon sx={{ fontSize: 32 }} />,
+    icon: <MilitaryTechIcon sx={{ fontSize: 28 }} />,
     color: '#5B5BD6',
   },
   {
     stat: 5,
     label: 'Podium Finishes',
     detail: 'Technical symposium wins',
-    icon: <WorkspacePremiumIcon sx={{ fontSize: 32 }} />,
+    icon: <WorkspacePremiumIcon sx={{ fontSize: 28 }} />,
     color: '#0EA5E9',
   },
   {
@@ -86,8 +79,16 @@ const achievements = [
     suffix: ' GPA',
     label: 'Current CGPA',
     detail: 'MIT Anna University',
-    icon: <StarIcon sx={{ fontSize: 32 }} />,
+    icon: <StarIcon sx={{ fontSize: 28 }} />,
     color: ACCENT,
+  },
+  {
+    stat: 96.52,
+    suffix: '%',
+    label: 'Diploma Score',
+    detail: 'Paper Technology, prior program',
+    icon: <EmojiEventsIcon sx={{ fontSize: 28 }} />,
+    color: '#F59E0B',
   },
 ];
 
@@ -108,7 +109,6 @@ export default function AchievementsSection() {
         overflow: 'hidden',
       }}
     >
-      {/* Accent glow - parallax */}
       <motion.div
         style={{
           position: 'absolute',
@@ -123,8 +123,7 @@ export default function AchievementsSection() {
         }}
       />
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', position: 'relative', zIndex: 1 }}>
-        {/* Section header */}
+      <Box sx={{ maxWidth: 1280, mx: 'auto', position: 'relative', zIndex: 1 }}>
         <Box sx={{ mb: { xs: 8, md: 12 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -149,8 +148,8 @@ export default function AchievementsSection() {
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.5rem' },
-                lineHeight: 1.05,
+                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                lineHeight: 1.1,
                 letterSpacing: '-0.03em',
               }}
             >
@@ -168,7 +167,7 @@ export default function AchievementsSection() {
                 mx: 'auto',
                 color: 'text.secondary',
                 fontFamily: '"Inter", sans-serif',
-                fontSize: '0.95rem',
+                fontSize: '0.9rem',
                 lineHeight: 1.7,
               }}
             >
@@ -177,7 +176,6 @@ export default function AchievementsSection() {
           </motion.div>
         </Box>
 
-        {/* Stats grid */}
         <Box
           sx={{
             display: 'grid',
@@ -192,10 +190,14 @@ export default function AchievementsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1, type: 'tween', ease: [0.16, 1, 0.3, 1] }}
+              style={{ height: '100%' }}
             >
               <Box
                 sx={{
-                  p: { xs: 3, md: 4 },
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  p: { xs: 3, md: 3.5 },
                   bgcolor: 'background.paper',
                   border: '1px solid',
                   borderColor: 'divider',
@@ -228,13 +230,13 @@ export default function AchievementsSection() {
                   sx={{
                     fontFamily: '"Syne", sans-serif',
                     fontWeight: 700,
-                    fontSize: '0.95rem',
+                    fontSize: '0.9rem',
                     mb: 0.5,
                   }}
                 >
                   {a.label}
                 </Typography>
-                <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+                <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.78rem' }}>
                   {a.detail}
                 </Typography>
               </Box>
@@ -242,7 +244,6 @@ export default function AchievementsSection() {
           ))}
         </Box>
 
-        {/* Additional highlights */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +253,7 @@ export default function AchievementsSection() {
           <Box
             sx={{
               mt: { xs: 6, md: 10 },
-              p: { xs: 3, md: 5 },
+              p: { xs: 3, md: 4.5 },
               bgcolor: 'background.paper',
               border: '1px solid',
               borderColor: 'divider',

@@ -4,7 +4,6 @@ import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import SchoolIcon from '@mui/icons-material/School';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import TranslateIcon from '@mui/icons-material/Translate';
 import BoltIcon from '@mui/icons-material/Bolt';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
@@ -39,32 +38,34 @@ function BentoTile({
         gridColumn: { xs: 'span 1', md: `span ${colSpan}` },
         gridRow: { xs: 'auto', md: `span ${rowSpan}` },
         height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
         minHeight: { xs: 180, md: 'auto' },
         p: { xs: 2.5, md: 4 },
         bgcolor: 'background.paper',
-          border: '1px solid',
-          borderColor: 'divider',
-          borderRadius: 3,
-          position: 'relative',
-          overflow: 'hidden',
-          transition: 'transform 0.4s, border-color 0.3s, box-shadow 0.4s',
-          '&:hover': {
-            transform: 'translateY(-4px)',
-            borderColor: ACCENT,
-            boxShadow: `0 20px 60px rgba(200,255,0,0.08)`,
-          },
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            inset: 0,
-            background: `linear-gradient(135deg, ${ACCENT}08 0%, transparent 60%)`,
-            opacity: 0,
-            transition: 'opacity 0.4s',
-          },
-          '&:hover::before': { opacity: 1 },
-        }}
-      >
-        {children}
+        border: '1px solid',
+        borderColor: 'divider',
+        borderRadius: 3,
+        position: 'relative',
+        overflow: 'hidden',
+        transition: 'transform 0.4s, border-color 0.3s, box-shadow 0.4s',
+        '&:hover': {
+          transform: 'translateY(-4px)',
+          borderColor: ACCENT,
+          boxShadow: `0 20px 60px rgba(200,255,0,0.08)`,
+        },
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          background: `linear-gradient(135deg, ${ACCENT}08 0%, transparent 60%)`,
+          opacity: 0,
+          transition: 'opacity 0.4s',
+        },
+        '&:hover::before': { opacity: 1 },
+      }}
+    >
+      {children}
     </Box>
   );
 }
@@ -96,7 +97,6 @@ export default function AboutSection() {
       component="section"
       sx={{ py: { xs: 10, md: 16 }, px: { xs: 3, md: 6 }, position: 'relative', overflow: 'hidden' }}
     >
-      {/* Background accent - parallax */}
       <motion.div
         style={{
           position: 'absolute',
@@ -116,8 +116,7 @@ export default function AboutSection() {
         />
       </motion.div>
 
-      {/* Section header */}
-      <Box sx={{ maxWidth: 1400, mx: 'auto', mb: { xs: 8, md: 12 } }}>
+      <Box sx={{ maxWidth: 1280, mx: 'auto', mb: { xs: 8, md: 12 } }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -143,8 +142,8 @@ export default function AboutSection() {
             sx={{
               fontFamily: '"Syne", sans-serif',
               fontWeight: 800,
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.5rem' },
-              lineHeight: 1.1,
+              fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+              lineHeight: 1.15,
               letterSpacing: '-0.03em',
               maxWidth: 700,
             }}
@@ -162,7 +161,7 @@ export default function AboutSection() {
               maxWidth: 600,
               color: 'text.secondary',
               fontFamily: '"Inter", sans-serif',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
+              fontSize: { xs: '0.9rem', md: '1rem' },
               lineHeight: 1.7,
             }}
           >
@@ -172,13 +171,13 @@ export default function AboutSection() {
         </motion.div>
       </Box>
 
-      {/* Bento Grid */}
       <Box
         sx={{
-          maxWidth: 1400,
+          maxWidth: 1280,
           mx: 'auto',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(6, 1fr)' },
+          gridAutoRows: { md: '1fr' },
           gap: { xs: 2, md: 2.5 },
         }}
       >
@@ -204,7 +203,7 @@ export default function AboutSection() {
               <Typography sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', fontFamily: '"Inter", sans-serif', fontWeight: 500, textTransform: 'uppercase' }}>
                 Education
               </Typography>
-              <Typography sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 800, mt: 1, mb: 2, fontSize: { xs: '1.25rem', md: '1.5rem' } }}>
+              <Typography sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 800, mt: 1, mb: 2, fontSize: { xs: '1.1rem', md: '1.3rem' } }}>
                 Madras Institute of Technology
               </Typography>
               <Typography color="text.secondary" sx={{ mb: 3, fontFamily: '"Inter", sans-serif', fontSize: '0.9rem' }}>
@@ -213,7 +212,7 @@ export default function AboutSection() {
               <Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'flex-start', sm: 'center' }} gap={3} flexWrap="wrap">
                 <Box>
                   <Typography variant="caption" color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif' }}>Aug 2024 – Present</Typography>
-                  <Typography sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 800, fontSize: '1.75rem', color: ACCENT, lineHeight: 1.1 }}>
+                  <Typography sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 800, fontSize: '1.5rem', color: ACCENT, lineHeight: 1.1 }}>
                     GPA 8.77
                   </Typography>
                 </Box>
@@ -231,59 +230,26 @@ export default function AboutSection() {
                 <Typography sx={{ fontWeight: 600, mb: 0.5, color: 'text.secondary', fontFamily: '"Inter", sans-serif', fontSize: '0.75rem' }}>
                   Previously
                 </Typography>
-                <Typography sx={{ fontWeight: 700, fontFamily: '"Inter", sans-serif', fontSize: '0.95rem' }}>
+                <Typography sx={{ fontWeight: 700, fontFamily: '"Inter", sans-serif', fontSize: '0.9rem' }}>
                   Seshasayee Institute of Technology
                 </Typography>
-                <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.85rem' }}>
-                  Diploma in Paper Technology — Gold Medalist with 96.52%
+                <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+                  Diploma in Paper Technology — 96.52%
                 </Typography>
               </Box>
             </Box>
           </Stack>
         </BentoTile>
 
-        {/* Gold Medal */}
+        {/* Languages (replaces old "Gold Medal" slot position) */}
         <BentoTile colSpan={2} rowSpan={1} delay={0.2}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ height: '100%' }}>
-            <Box>
-              <Typography sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', fontFamily: '"Inter", sans-serif', fontWeight: 500, textTransform: 'uppercase' }}>
-                Achievement
-              </Typography>
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4, type: 'tween' }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: '"Syne", sans-serif',
-                    fontWeight: 800,
-                    fontSize: { xs: '2.75rem', md: '3.5rem' },
-                    color: '#F59E0B',
-                    lineHeight: 1.1,
-                  }}
-                >
-                  #1
-                </Typography>
-              </motion.div>
-              <Typography sx={{ fontWeight: 700, color: '#F59E0B', fontFamily: '"Inter", sans-serif', fontSize: '0.85rem' }}>
-                Gold Medalist
-              </Typography>
-            </Box>
-            <EmojiEventsIcon sx={{ fontSize: { xs: 50, md: 70 }, color: '#F59E0B', opacity: 0.2 }} />
-          </Stack>
-        </BentoTile>
-
-        {/* Languages */}
-        <BentoTile colSpan={2} rowSpan={1} delay={0.3}>
           <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2 }}>
             <TranslateIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
             <Typography sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', fontFamily: '"Inter", sans-serif', fontWeight: 500, textTransform: 'uppercase' }}>
               Languages
             </Typography>
           </Stack>
-          <Stack spacing={1.5}>
+          <Stack spacing={1.5} sx={{ flex: 1 }}>
             {languages.map(({ lang, level, pct }) => (
               <Box key={lang}>
                 <Stack direction="row" justifyContent="space-between">
@@ -308,32 +274,32 @@ export default function AboutSection() {
           </Stack>
         </BentoTile>
 
-        {/* Competencies */}
-        <BentoTile colSpan={3} rowSpan={1} delay={0.4}>
-          <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2.5 }}>
+        {/* Core Competencies */}
+        <BentoTile colSpan={2} rowSpan={1} delay={0.3}>
+          <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2 }}>
             <BoltIcon sx={{ fontSize: 18, color: ACCENT }} />
             <Typography sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', fontFamily: '"Inter", sans-serif', fontWeight: 500, textTransform: 'uppercase' }}>
               Core Competencies
             </Typography>
           </Stack>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.25 }}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignContent: 'flex-start', flex: 1 }}>
             {competencies.map((c, i) => (
               <motion.div
                 key={c}
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.5 + i * 0.08, type: 'tween' }}
+                transition={{ duration: 0.4, delay: 0.4 + i * 0.08, type: 'tween' }}
               >
                 <Box
                   sx={{
-                    px: 2,
-                    py: 0.75,
+                    px: 1.75,
+                    py: 0.6,
                     bgcolor: 'transparent',
                     border: '1px solid',
                     borderColor: 'divider',
                     borderRadius: 100,
-                    fontSize: '0.8rem',
+                    fontSize: '0.75rem',
                     fontWeight: 600,
                     fontFamily: '"Inter", sans-serif',
                     transition: 'all 0.25s',
@@ -347,12 +313,12 @@ export default function AboutSection() {
           </Box>
         </BentoTile>
 
-        {/* Beyond Code */}
-        <BentoTile colSpan={3} rowSpan={1} delay={0.5}>
+        {/* Beyond Code (now full width, since gold medal card removed) */}
+        <BentoTile colSpan={6} rowSpan={1} delay={0.45}>
           <Typography sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', display: 'block', mb: 2.5, fontFamily: '"Inter", sans-serif', fontWeight: 500, textTransform: 'uppercase' }}>
             Beyond Code
           </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} gap={{ xs: 2, sm: 3 }} flexWrap="wrap">
+          <Stack direction={{ xs: 'column', sm: 'row' }} gap={{ xs: 2, sm: 5 }} flexWrap="wrap">
             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
               <GroupsOutlinedIcon sx={{ fontSize: 20, color: ACCENT, mt: 0.25 }} />
               <Box>
