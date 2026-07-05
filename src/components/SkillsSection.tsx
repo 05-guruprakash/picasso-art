@@ -1,7 +1,12 @@
 import { useRef } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { motion, useInView } from 'framer-motion';
+import Stack from '@mui/material/Stack';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
+import BrushOutlinedIcon from '@mui/icons-material/BrushOutlined';
+import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined';
+import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import MarqueeStrip from './MarqueeStrip';
 import SplitText from './SplitText';
 
@@ -28,25 +33,31 @@ const skillRows = [
 const skillCategories = [
   {
     title: 'Languages',
-    items: ['C', 'C++', 'Java', 'Python', 'JavaScript (ES6+)', 'TypeScript'],
+    items: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'TypeScript'],
+    icon: <CodeOutlinedIcon sx={{ fontSize: 20 }} />,
   },
   {
     title: 'Frontend',
-    items: ['React.js', 'HTML5', 'CSS3', 'Figma'],
+    items: ['React.js', 'HTML5', 'CSS3', 'Figma', 'Responsive Design'],
+    icon: <BrushOutlinedIcon sx={{ fontSize: 20 }} />,
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'Firebase Firestore'],
+    items: ['Node.js', 'Express.js', 'REST APIs', 'Firebase', 'Firestore'],
+    icon: <StorageOutlinedIcon sx={{ fontSize: 20 }} />,
   },
   {
     title: 'Tools',
     items: ['Git', 'GitHub', 'VS Code', 'N8N', 'Kaggle'],
+    icon: <BuildOutlinedIcon sx={{ fontSize: 20 }} />,
   },
 ];
 
 export default function SkillsSection() {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: '-100px' });
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 150]);
 
   return (
     <Box
@@ -54,10 +65,10 @@ export default function SkillsSection() {
       id="skills"
       component="section"
       sx={{
-        py: { xs: 12, md: 20 },
+        py: { xs: 10, md: 16 },
         position: 'relative',
         overflow: 'hidden',
-        bgcolor: (t) => (t.palette.mode === 'dark' ? '#080808' : '#FAFAFA'),
+        bgcolor: (t) => (t.palette.mode === 'dark' ? '#080808' : '#F0F0ED'),
       }}
     >
       {/* Background grid */}
@@ -74,9 +85,29 @@ export default function SkillsSection() {
         }}
       />
 
+      {/* Parallax background accent */}
+      <motion.div
+        style={{
+          position: 'absolute',
+          top: '20%',
+          left: '-5%',
+          y: bgY,
+        }}
+      >
+        <Box
+          sx={{
+            width: 400,
+            height: 400,
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${ACCENT}15 0%, transparent 70%)`,
+            filter: 'blur(60px)',
+          }}
+        />
+      </motion.div>
+
       <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 3, md: 6 }, position: 'relative', zIndex: 1 }}>
         {/* Section header */}
-        <Box sx={{ mb: { xs: 10, md: 16 }, textAlign: 'center' }}>
+        <Box sx={{ mb: { xs: 8, md: 12 }, textAlign: 'center' }}>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -84,26 +115,25 @@ export default function SkillsSection() {
             transition={{ duration: 0.7, type: 'tween' }}
           >
             <Typography
-              variant="overline"
               sx={{
                 color: ACCENT,
-                letterSpacing: '0.2em',
+                letterSpacing: '0.15em',
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 display: 'block',
                 mb: 2,
+                fontFamily: '"Inter", sans-serif',
               }}
             >
               Technical Arsenal
             </Typography>
             <Typography
-              variant="h2"
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '2.5rem', md: '5rem' },
+                fontSize: { xs: '2rem', sm: '2.5rem', md: '4rem' },
                 lineHeight: 1,
-                letterSpacing: '-0.04em',
+                letterSpacing: '-0.03em',
               }}
             >
               <SplitText text="Skills &" delay={0.1} />
@@ -112,11 +142,33 @@ export default function SkillsSection() {
                 <SplitText text="Technologies" delay={0.3} />
               </Box>
             </Typography>
+
+            <Typography
+              sx={{
+                mt: 3,
+                maxWidth: 500,
+                mx: 'auto',
+                color: 'text.secondary',
+                fontFamily: '"Inter", sans-serif',
+                fontSize: '0.95rem',
+                lineHeight: 1.7,
+              }}
+            >
+              A curated collection of tools and technologies I use to build modern web applications.
+            </Typography>
           </motion.div>
         </Box>
 
         {/* Marquee strips */}
-        <Box sx={{ mb: { xs: 10, md: 16 }, py: 4, borderTop: '1px solid', borderBottom: '1px solid', borderColor: 'divider' }}>
+        <Box
+          sx={{
+            mb: { xs: 8, md: 12 },
+            py: 3,
+            borderTop: '1px solid',
+            borderBottom: '1px solid',
+            borderColor: 'divider',
+          }}
+        >
           {skillRows.map((row, i) => (
             <motion.div
               key={i}
@@ -124,7 +176,7 @@ export default function SkillsSection() {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: i * 0.15, type: 'tween' }}
             >
-              <Box sx={{ py: 2 }}>
+              <Box sx={{ py: 1.5 }}>
                 <MarqueeStrip items={row.skills} direction={row.direction} speed={row.speed} accent={i === 1} />
               </Box>
             </motion.div>
@@ -136,7 +188,7 @@ export default function SkillsSection() {
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
-            gap: 2,
+            gap: { xs: 2, md: 2.5 },
           }}
         >
           {skillCategories.map((cat, i) => (
@@ -149,7 +201,7 @@ export default function SkillsSection() {
             >
               <Box
                 sx={{
-                  p: 3,
+                  p: { xs: 2.5, md: 3 },
                   bgcolor: 'background.paper',
                   border: '1px solid',
                   borderColor: 'divider',
@@ -161,22 +213,32 @@ export default function SkillsSection() {
                   },
                 }}
               >
-                <Typography
-                  variant="overline"
-                  sx={{
-                    color: ACCENT,
-                    letterSpacing: '0.1em',
-                    fontSize: '0.65rem',
-                    fontWeight: 700,
-                    display: 'block',
-                    mb: 2,
-                  }}
-                >
-                  {cat.title}
-                </Typography>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2.5 }}>
+                  <Box sx={{ color: ACCENT }}>{cat.icon}</Box>
+                  <Typography
+                    sx={{
+                      color: ACCENT,
+                      letterSpacing: '0.08em',
+                      fontSize: '0.65rem',
+                      fontWeight: 700,
+                      fontFamily: '"Inter", sans-serif',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {cat.title}
+                  </Typography>
+                </Stack>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
                   {cat.items.map((skill) => (
-                    <Typography key={skill} variant="body2" sx={{ fontWeight: 500, color: 'text.secondary' }}>
+                    <Typography
+                      key={skill}
+                      sx={{
+                        fontWeight: 500,
+                        color: 'text.secondary',
+                        fontFamily: '"Inter", sans-serif',
+                        fontSize: '0.85rem',
+                      }}
+                    >
                       {skill}
                     </Typography>
                   ))}

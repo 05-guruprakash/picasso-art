@@ -3,12 +3,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
+import Chip from '@mui/material/Chip';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import CodeIcon from '@mui/icons-material/Code';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import WorkOutlineOutlinedIcon from '@mui/icons-material/WorkOutlineOutlined';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
 import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 
@@ -24,7 +28,7 @@ export default function ContactSection() {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: '-100px' });
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [150, -150]);
+  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
   return (
     <Box
@@ -41,14 +45,14 @@ export default function ContactSection() {
         py: { xs: 10, md: 16 },
       }}
     >
-      {/* Background accent */}
+      {/* Background accent - parallax */}
       <motion.div
         style={{
           position: 'absolute',
-          bottom: '-20%',
-          right: '-10%',
-          width: 600,
-          height: 600,
+          bottom: '-15%',
+          right: '-8%',
+          width: 500,
+          height: 500,
           background: `radial-gradient(circle, ${ACCENT}12 0%, transparent 70%)`,
           y,
         }}
@@ -64,71 +68,109 @@ export default function ContactSection() {
             `linear-gradient(${t.palette.divider} 1px, transparent 1px),
              linear-gradient(90deg, ${t.palette.divider} 1px, transparent 1px)`,
           backgroundSize: '80px 80px',
-          opacity: 0.15,
+          opacity: 0.12,
         }}
       />
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', width: '100%', position: 'relative', zIndex: 1 }}>
-        {/* Large CTA */}
-        <Box sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}>
+      <Box sx={{ maxWidth: 1200, mx: 'auto', width: '100%', position: 'relative', zIndex: 1 }}>
+        {/* Main CTA */}
+        <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 10 } }}>
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
+            initial={{ opacity: 0, y: 50 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, type: 'tween', ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, type: 'tween', ease: [0.16, 1, 0.3, 1] }}
           >
             <Typography
-              variant="overline"
               sx={{
                 color: ACCENT,
-                letterSpacing: '0.2em',
+                letterSpacing: '0.15em',
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 display: 'block',
                 mb: 3,
+                fontFamily: '"Inter", sans-serif',
               }}
             >
               Let's Connect
             </Typography>
 
             <Typography
-              variant="h1"
               sx={{
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
-                fontSize: { xs: '3rem', sm: '4.5rem', md: '7rem', lg: '9rem' },
+                fontSize: { xs: '2.5rem', sm: '3.5rem', md: '5rem', lg: '6rem' },
                 lineHeight: 0.95,
-                letterSpacing: '-0.04em',
+                letterSpacing: '-0.03em',
                 mb: 4,
               }}
             >
               <Box component="span" sx={{ display: 'block' }}>
-                <SplitText text="Have an idea?" delay={0.2} duration={0.7} />
+                <SplitText text="Have an idea?" delay={0.2} duration={0.6} />
               </Box>
               <Box component="span" sx={{ display: 'block', color: ACCENT }}>
-                <SplitText text="Let's build it." delay={0.5} duration={0.7} />
+                <SplitText text="Let's build it." delay={0.45} duration={0.6} />
               </Box>
             </Typography>
 
             <Typography
-              variant="body1"
               sx={{
                 color: 'text.secondary',
-                fontSize: { xs: '1rem', md: '1.25rem' },
-                maxWidth: 600,
+                fontSize: { xs: '0.95rem', md: '1.1rem' },
+                maxWidth: 550,
                 mx: 'auto',
                 lineHeight: 1.7,
-                mb: 5,
+                mb: 4,
+                fontFamily: '"Inter", sans-serif',
               }}
             >
               I'm actively looking for software engineering internships and exciting projects.
               If you have an opportunity or just want to chat about tech, I'd love to hear from you.
             </Typography>
 
-            {/* Email CTA button */}
+            {/* Quick info chips */}
+            <Stack
+              direction="row"
+              spacing={1.5}
+              justifyContent="center"
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 5 }}
+            >
+              <Chip
+                icon={<LocationOnOutlinedIcon sx={{ fontSize: '16px !important' }} />}
+                label="Chennai, India"
+                variant="outlined"
+                size="small"
+                sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, borderRadius: 2 }}
+              />
+              <Chip
+                icon={<WorkOutlineOutlinedIcon sx={{ fontSize: '16px !important' }} />}
+                label="Open to Internships"
+                variant="outlined"
+                size="small"
+                sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, borderRadius: 2 }}
+              />
+              <Chip
+                icon={<ScheduleOutlinedIcon sx={{ fontSize: '16px !important' }} />}
+                label="Available Now"
+                variant="outlined"
+                size="small"
+                sx={{
+                  fontFamily: '"Inter", sans-serif',
+                  fontWeight: 500,
+                  borderRadius: 2,
+                  borderColor: ACCENT,
+                  color: ACCENT,
+                  '& .MuiChip-icon': { color: ACCENT },
+                }}
+              />
+            </Stack>
+
+            {/* Email CTA */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.7, delay: 0.6, type: 'tween' }}
+              transition={{ duration: 0.6, delay: 0.5, type: 'tween' }}
             >
               <MagneticButton strength={0.4}>
                 <Box
@@ -138,25 +180,25 @@ export default function ContactSection() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 2,
-                    px: { xs: 4, md: 6 },
-                    py: { xs: 2, md: 3 },
+                    px: { xs: 3, md: 5 },
+                    py: { xs: 1.75, md: 2.5 },
                     bgcolor: ACCENT,
                     color: '#0A0A0A',
                     fontFamily: '"Syne", sans-serif',
                     fontWeight: 800,
-                    fontSize: { xs: '1rem', md: '1.25rem' },
+                    fontSize: { xs: '0.9rem', md: '1rem' },
                     textDecoration: 'none',
                     borderRadius: 100,
                     transition: 'transform 0.3s, box-shadow 0.3s',
                     '&:hover': {
                       transform: 'scale(1.03)',
-                      boxShadow: `0 0 60px ${ACCENT}50`,
+                      boxShadow: `0 0 50px ${ACCENT}50`,
                     },
                   }}
                 >
-                  <MailOutlineIcon sx={{ fontSize: 24 }} />
+                  <MailOutlineIcon sx={{ fontSize: 20 }} />
                   guruprakashramya@gmail.com
-                  <ArrowOutwardIcon sx={{ fontSize: 20 }} />
+                  <ArrowOutwardIcon sx={{ fontSize: 18 }} />
                 </Box>
               </MagneticButton>
             </motion.div>
@@ -165,22 +207,22 @@ export default function ContactSection() {
 
         {/* Social links */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.8, type: 'tween' }}
+          transition={{ duration: 0.6, delay: 0.7, type: 'tween' }}
         >
           <Stack
             direction="row"
             spacing={2}
             justifyContent="center"
-            sx={{ mb: { xs: 8, md: 12 } }}
+            sx={{ mb: { xs: 6, md: 10 } }}
           >
             {socials.map(({ icon, label, href }, i) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.9 + i * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
               >
                 <MagneticButton>
                   <IconButton
@@ -190,11 +232,11 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     sx={{
-                      width: 56,
-                      height: 56,
+                      width: 52,
+                      height: 52,
                       border: '1px solid',
                       borderColor: 'divider',
-                      borderRadius: 3,
+                      borderRadius: 2.5,
                       color: 'text.secondary',
                       transition: 'border-color 0.2s, color 0.2s, background 0.2s',
                       '&:hover': {
@@ -216,7 +258,7 @@ export default function ContactSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.7, delay: 1.2 }}
+          transition={{ duration: 0.6, delay: 1 }}
         >
           <Box
             sx={{
@@ -230,22 +272,23 @@ export default function ContactSection() {
               gap: 2,
             }}
           >
-            <Typography variant="caption" color="text.secondary">
+            <Typography sx={{ color: 'text.secondary', fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
               © {new Date().getFullYear()} Guruprakash P
             </Typography>
-            <Typography variant="caption" color="text.secondary">
-              MIT Anna University · Chennai, India
+            <Typography sx={{ color: 'text.secondary', fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+              MIT Anna University — Chennai, India
             </Typography>
             <Typography
-              variant="caption"
               sx={{
                 color: 'text.secondary',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 0.5,
+                fontFamily: '"Inter", sans-serif',
+                fontSize: '0.8rem',
               }}
             >
-              Made with
+              Built with
               <Box component="span" sx={{ color: ACCENT }}>●</Box>
               passion
             </Typography>

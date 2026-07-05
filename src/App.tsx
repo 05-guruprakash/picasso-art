@@ -5,6 +5,7 @@ import Box from '@mui/material/Box';
 import { lightTheme, darkTheme } from './theme';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
+import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -28,13 +29,14 @@ function getInitialMode(): ColorMode {
   try {
     const stored = localStorage.getItem('color-mode') as ColorMode | null;
     if (stored === 'light' || stored === 'dark') return stored;
-    return 'dark'; // Default to dark mode
+    return 'dark';
   } catch {
     return 'dark';
   }
 }
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [mode, setMode] = useState<ColorMode>(getInitialMode);
 
   const toggleMode = useCallback(() => {
@@ -52,6 +54,17 @@ export default function App() {
 
   const theme = useMemo(() => (mode === 'dark' ? darkTheme : lightTheme), [mode]);
 
+  if (isLoading) {
+    return (
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+          <LoadingScreen onComplete={() => setIsLoading(false)} />
+        </Box>
+      </ThemeProvider>
+    );
+  }
+
   return (
     <ColorModeContext.Provider value={{ mode, toggleMode }}>
       <ThemeProvider theme={theme}>
@@ -65,16 +78,9 @@ export default function App() {
             transition: 'background-color 0.5s ease, color 0.5s ease',
           }}
         >
-          {/* Custom cursor */}
           <CustomCursor />
-
-          {/* Scroll progress bar */}
           <ScrollProgress />
-
-          {/* Navigation */}
           <Navbar />
-
-          {/* Main content */}
           <Box component="main" sx={{ position: 'relative', zIndex: 1 }}>
             <Hero />
             <AboutSection />

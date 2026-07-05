@@ -4,16 +4,16 @@ const ACCENT = '#C8FF00';
 
 const baseTypography = {
   fontFamily: '"Syne", "Inter", sans-serif',
-  h1: { fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 0.9 },
-  h2: { fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 0.95 },
-  h3: { fontWeight: 700, letterSpacing: '-0.03em' },
-  h4: { fontWeight: 700, letterSpacing: '-0.02em' },
-  h5: { fontWeight: 600, letterSpacing: '-0.01em' },
+  h1: { fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1 },
+  h2: { fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.05 },
+  h3: { fontWeight: 700, letterSpacing: '-0.02em' },
+  h4: { fontWeight: 700, letterSpacing: '-0.01em' },
+  h5: { fontWeight: 600, letterSpacing: '-0.005em' },
   h6: { fontWeight: 600 },
-  body1: { fontFamily: '"Inter", sans-serif', fontWeight: 400, letterSpacing: '0' },
-  body2: { fontFamily: '"Inter", sans-serif', fontWeight: 400 },
-  caption: { fontFamily: '"Inter", sans-serif' },
-  overline: { fontFamily: '"Syne", sans-serif', fontWeight: 600, letterSpacing: '0.18em' },
+  body1: { fontFamily: '"Inter", sans-serif', fontWeight: 400, letterSpacing: '0', lineHeight: 1.7 },
+  body2: { fontFamily: '"Inter", sans-serif', fontWeight: 400, lineHeight: 1.6 },
+  caption: { fontFamily: '"Inter", sans-serif', fontWeight: 400 },
+  overline: { fontFamily: '"Syne", sans-serif', fontWeight: 600, letterSpacing: '0.15em' },
   button: {
     fontFamily: '"Syne", sans-serif',
     fontWeight: 700,
@@ -39,7 +39,7 @@ const baseComponents = {
   MuiChip: {
     styleOverrides: {
       root: {
-        fontFamily: '"Syne", sans-serif',
+        fontFamily: '"Inter", sans-serif',
         fontWeight: 600,
         borderRadius: 6,
         letterSpacing: '0',
@@ -47,7 +47,7 @@ const baseComponents = {
     },
   },
   MuiPaper: {
-    styleOverrides: { root: { borderRadius: 20 } },
+    styleOverrides: { root: { borderRadius: 16 } },
   },
 };
 
@@ -57,7 +57,7 @@ export const darkTheme = createTheme({
     primary: { main: ACCENT, contrastText: '#0A0A0A' },
     secondary: { main: '#555555' },
     background: { default: '#0A0A0A', paper: '#111111' },
-    text: { primary: '#F0F0E8', secondary: '#666666' },
+    text: { primary: '#F0F0E8', secondary: '#888888' },
     divider: '#1A1A1A',
   },
   typography: baseTypography,
@@ -68,6 +68,7 @@ export const darkTheme = createTheme({
       styleOverrides: {
         ':root': { '--accent': ACCENT },
         '::selection': { background: ACCENT, color: '#0A0A0A' },
+        html: { scrollBehavior: 'smooth' },
       },
     },
   },
@@ -76,11 +77,12 @@ export const darkTheme = createTheme({
 export const lightTheme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: '#0A0A0A', contrastText: '#F0F0E8' },
-    secondary: { main: '#888888' },
-    background: { default: '#F5F5F2', paper: '#FFFFFF' },
-    text: { primary: '#0A0A0A', secondary: '#666666' },
-    divider: '#E5E5E2',
+    primary: { main: '#0A0A0A', contrastText: '#F5F5F2' },
+    secondary: { main: '#666666' },
+    background: { default: '#E8E8E5', paper: '#F5F5F2' },
+    text: { primary: '#0A0A0A', secondary: '#555555' },
+    divider: '#D0D0CD',
+    action: { hover: 'rgba(10, 10, 10, 0.04)' },
   },
   typography: baseTypography,
   shape: baseShape,
@@ -89,7 +91,8 @@ export const lightTheme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         ':root': { '--accent': ACCENT },
-        '::selection': { background: '#0A0A0A', color: '#F0F0E8' },
+        '::selection': { background: '#0A0A0A', color: '#F5F5F2' },
+        html: { scrollBehavior: 'smooth' },
       },
     },
   },
