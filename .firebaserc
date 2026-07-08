@@ -1,5 +1,19 @@
 {
   "projects": {
-    "default": "portfolio-5dd32"
-  }
+    "default": "portfolio-5dd32",
+    "staging": "portfolio-5dd32"
+  },
+  "targets": {
+    "portfolio-5dd32": {
+      "hosting": {
+        "mysite": [
+          "guru-prakash.web.app"
+        ],
+        "guru-prakash": [
+          "guru-prakash"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
