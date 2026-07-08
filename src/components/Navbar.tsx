@@ -19,7 +19,6 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import { useColorMode } from '../App';
 
-const ACCENT = '#C8FF00';
 
 const NAV_ITEMS = [
   { label: 'Work', id: 'projects' },
