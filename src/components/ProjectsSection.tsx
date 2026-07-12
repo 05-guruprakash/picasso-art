@@ -140,10 +140,10 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             </Box>
             <Typography
               sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '1.2rem', md: '1.5rem' },
-                letterSpacing: '-0.02em',
+                fontFamily: '"VT323", monospace',
+                fontWeight: 400,
+                fontSize: { xs: '1.5rem', md: '2rem' },
+                letterSpacing: '-0.01em',
               }}
             >
               {project.name}
@@ -293,11 +293,11 @@ export default function ProjectsSection() {
             <Typography
               variant="h2"
               sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                fontFamily: '"VT323", monospace',
+                fontWeight: 400,
+                fontSize: { xs: '2.25rem', sm: '2.75rem', md: '3.5rem' },
                 lineHeight: 1.1,
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.01em',
               }}
             >
               <SplitText text="Projects that" delay={0.1} />

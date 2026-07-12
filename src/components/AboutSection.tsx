@@ -12,6 +12,7 @@ import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
 import SplitText from "./SplitText";
 
 const ACCENT = "#C8FF00";
+const FONT = '"VT323", monospace';
 
 function BentoTile({
   children,
@@ -137,11 +138,25 @@ export default function AboutSection() {
           transition={{ duration: 0.7, type: "tween" }}
         >
           <Typography
+            variant="overline"
+            sx={{
+              color: ACCENT,
+              letterSpacing: "0.15em",
+              fontSize: { xs: "0.85rem", md: "0.95rem" },
+              fontWeight: 400,
+              display: "block",
+              mb: 2,
+              fontFamily: FONT,
+            }}
+          >
+            About Me
+          </Typography>
+          <Typography
             variant="h2"
             sx={{
-              fontFamily: '"VT323", monospace',
-              fontWeight: 500,
-              fontSize: { xs: "4 rem", sm: "2.75rem", md: "4.5rem" },
+              fontFamily: FONT,
+              fontWeight: 400,
+              fontSize: { xs: "2.25rem", sm: "2.75rem", md: "3.5rem" },
               lineHeight: 1.15,
               letterSpacing: "-0.01em",
               maxWidth: 700,
@@ -152,6 +167,7 @@ export default function AboutSection() {
               delay={0.15}
               duration={0.6}
             />
+            <br />
             <Box component="span" sx={{ color: ACCENT }}>
               <SplitText
                 text="precision & passion"
@@ -160,16 +176,16 @@ export default function AboutSection() {
               />
             </Box>
           </Typography>
-          <br />
+
           <Typography
-            variant="h2"
             sx={{
-              fontFamily: '"VT323", monospace',
-              fontWeight: 100,
-              fontSize: { sm: "0.5rem", md: "2rem" },
-              lineHeight: 1.15,
-              letterSpacing: "-0.01em",
-              maxWidth: 700,
+              mt: 3,
+              maxWidth: 600,
+              color: "text.secondary",
+              fontFamily: FONT,
+              fontWeight: 400,
+              fontSize: { xs: "1.05rem", md: "1.2rem" },
+              lineHeight: 1.6,
             }}
           >
             A software engineer who loves turning complex ideas into elegant,
@@ -217,22 +233,21 @@ export default function AboutSection() {
                 sx={{
                   color: "text.secondary",
                   letterSpacing: "0.1em",
-                  fontSize: "0.65rem",
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 500,
+                  fontSize: { xs: "0.8rem", md: "0.85rem" },
+                  fontFamily: FONT,
+                  fontWeight: 400,
                   textTransform: "uppercase",
                 }}
               >
                 Education
               </Typography>
               <Typography
-                variant="h2"
                 sx={{
-                  fontFamily: '"VT323", monospace',
+                  fontFamily: FONT,
                   fontWeight: 400,
-                  fontSize: { xs: "2.25rem", sm: "2.75rem", md: "3.25rem" },
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.01em",
+                  mt: 1,
+                  mb: 2,
+                  fontSize: { xs: "1.4rem", md: "1.6rem" },
                 }}
               >
                 Madras Institute of Technology
@@ -241,8 +256,9 @@ export default function AboutSection() {
                 color="text.secondary"
                 sx={{
                   mb: 3,
-                  fontFamily: '"Inter", sans-serif',
-                  fontSize: "0.9rem",
+                  fontFamily: FONT,
+                  fontWeight: 400,
+                  fontSize: { xs: "1.05rem", md: "1.15rem" },
                 }}
               >
                 B.Tech Information Technology — Anna University
@@ -257,20 +273,17 @@ export default function AboutSection() {
                   <Typography
                     variant="caption"
                     color="text.secondary"
-                    sx={{ fontFamily: '"Inter", sans-serif' }}
+                    sx={{ fontFamily: FONT, fontWeight: 400, fontSize: "0.95rem" }}
                   >
                     Aug 2024 – Present
                   </Typography>
                   <Typography
-                    variant="h2"
                     sx={{
-                      fontFamily: '"VT323", monospace',
-                      fontWeight: 100,
-                      fontSize: { sm: "0.5rem", md: "2rem" },
-                      lineHeight: 1.15,
+                      fontFamily: FONT,
+                      fontWeight: 400,
+                      fontSize: "1.9rem",
                       color: ACCENT,
-                      letterSpacing: "-0.01em",
-                      maxWidth: 700,
+                      lineHeight: 1.1,
                     }}
                   >
                     GPA 8.77
@@ -309,38 +322,27 @@ export default function AboutSection() {
               >
                 <Typography
                   sx={{
-                    fontWeight: 600,
                     mb: 0.5,
                     color: "text.secondary",
-                    fontFamily: '"Inter", sans-serif',
-                    fontSize: "0.75rem",
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: "1rem",
                   }}
                 >
                   Previously
                 </Typography>
                 <Typography
-                  variant="h2"
                   sx={{
-                    fontFamily: '"VT323", monospace',
+                    fontFamily: FONT,
                     fontWeight: 400,
-                    fontSize: { xs: "2.25rem", sm: "2.75rem", md: "3rem" },
-                    lineHeight: 1.1,
-                    letterSpacing: "-0.01em",
+                    fontSize: "1.15rem",
                   }}
                 >
                   Seshasayee Institute of Technology
                 </Typography>
                 <Typography
-                  variant="h2"
-                  sx={{
-                    fontFamily: '"VT323", monospace',
-                    fontWeight: 100,
-                    fontSize: { sm: "0.5rem", md: "2rem" },
-                    lineHeight: 1.15,
-                    color: ACCENT,
-                    letterSpacing: "-0.01em",
-                    maxWidth: 700,
-                  }}
+                  color="text.secondary"
+                  sx={{ fontFamily: FONT, fontWeight: 400, fontSize: "1.05rem" }}
                 >
                   Diploma in Paper Technology — 96.52%
                 </Typography>
@@ -349,7 +351,7 @@ export default function AboutSection() {
           </Stack>
         </BentoTile>
 
-        {/* Languages (replaces old "Gold Medal" slot position) */}
+        {/* Languages */}
         <BentoTile colSpan={2} rowSpan={1} delay={0.2}>
           <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2 }}>
             <TranslateIcon sx={{ fontSize: 18, color: "text.secondary" }} />
@@ -357,9 +359,9 @@ export default function AboutSection() {
               sx={{
                 color: "text.secondary",
                 letterSpacing: "0.1em",
-                fontSize: "0.65rem",
-                fontFamily: '"Inter", sans-serif',
-                fontWeight: 500,
+                fontSize: { xs: "0.8rem", md: "0.85rem" },
+                fontFamily: FONT,
+                fontWeight: 400,
                 textTransform: "uppercase",
               }}
             >
@@ -372,9 +374,9 @@ export default function AboutSection() {
                 <Stack direction="row" justifyContent="space-between">
                   <Typography
                     sx={{
-                      fontWeight: 600,
-                      fontFamily: '"Inter", sans-serif',
-                      fontSize: "0.85rem",
+                      fontFamily: FONT,
+                      fontWeight: 400,
+                      fontSize: "1.05rem",
                     }}
                   >
                     {lang}
@@ -382,8 +384,9 @@ export default function AboutSection() {
                   <Typography
                     color="text.secondary"
                     sx={{
-                      fontFamily: '"Inter", sans-serif',
-                      fontSize: "0.75rem",
+                      fontFamily: FONT,
+                      fontWeight: 400,
+                      fontSize: "0.95rem",
                     }}
                   >
                     {level}
@@ -423,9 +426,9 @@ export default function AboutSection() {
               sx={{
                 color: "text.secondary",
                 letterSpacing: "0.1em",
-                fontSize: "0.65rem",
-                fontFamily: '"Inter", sans-serif',
-                fontWeight: 500,
+                fontSize: { xs: "0.8rem", md: "0.85rem" },
+                fontFamily: FONT,
+                fontWeight: 400,
                 textTransform: "uppercase",
               }}
             >
@@ -461,9 +464,9 @@ export default function AboutSection() {
                     border: "1px solid",
                     borderColor: "divider",
                     borderRadius: 100,
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    fontFamily: '"Inter", sans-serif',
+                    fontSize: "0.95rem",
+                    fontWeight: 400,
+                    fontFamily: FONT,
                     transition: "all 0.25s",
                     "&:hover": { borderColor: ACCENT, color: ACCENT },
                   }}
@@ -475,17 +478,17 @@ export default function AboutSection() {
           </Box>
         </BentoTile>
 
-        {/* Beyond Code (now full width, since gold medal card removed) */}
+        {/* Beyond Code */}
         <BentoTile colSpan={6} rowSpan={1} delay={0.45}>
           <Typography
             sx={{
               color: "text.secondary",
               letterSpacing: "0.1em",
-              fontSize: "0.65rem",
+              fontSize: { xs: "0.8rem", md: "0.85rem" },
               display: "block",
               mb: 2.5,
-              fontFamily: '"Inter", sans-serif',
-              fontWeight: 500,
+              fontFamily: FONT,
+              fontWeight: 400,
               textTransform: "uppercase",
             }}
           >
@@ -503,16 +506,16 @@ export default function AboutSection() {
               <Box>
                 <Typography
                   sx={{
-                    fontWeight: 700,
-                    fontFamily: '"Inter", sans-serif',
-                    fontSize: "0.9rem",
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: "1.05rem",
                   }}
                 >
                   Personality Development Association
                 </Typography>
                 <Typography
                   color="text.secondary"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontSize: "0.8rem" }}
+                  sx={{ fontFamily: FONT, fontWeight: 400, fontSize: "0.95rem" }}
                 >
                   Front-end Developer & Designer
                 </Typography>
@@ -525,16 +528,16 @@ export default function AboutSection() {
               <Box>
                 <Typography
                   sx={{
-                    fontWeight: 700,
-                    fontFamily: '"Inter", sans-serif',
-                    fontSize: "0.9rem",
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: "1.05rem",
                   }}
                 >
                   National Sports Organisation
                 </Typography>
                 <Typography
                   color="text.secondary"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontSize: "0.8rem" }}
+                  sx={{ fontFamily: FONT, fontWeight: 400, fontSize: "0.95rem" }}
                 >
                   Active Member
                 </Typography>
@@ -547,16 +550,16 @@ export default function AboutSection() {
               <Box>
                 <Typography
                   sx={{
-                    fontWeight: 700,
-                    fontFamily: '"Inter", sans-serif',
-                    fontSize: "0.9rem",
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: "1.05rem",
                   }}
                 >
                   Technical Symposiums
                 </Typography>
                 <Typography
                   color="text.secondary"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontSize: "0.8rem" }}
+                  sx={{ fontFamily: FONT, fontWeight: 400, fontSize: "0.95rem" }}
                 >
                   5x Podium finishes
                 </Typography>

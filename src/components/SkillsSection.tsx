@@ -132,12 +132,13 @@ export default function SkillsSection() {
               Technical Arsenal
             </Typography>
             <Typography
+              variant="h2"
               sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                fontFamily: '"VT323", monospace',
+                fontWeight: 400,
+                fontSize: { xs: '2.25rem', sm: '2.75rem', md: '3.5rem' },
                 lineHeight: 1.1,
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.01em',
               }}
             >
               <SplitText text="Skills &" delay={0.1} />
@@ -186,7 +187,6 @@ export default function SkillsSection() {
           ))}
         </Box>
 
-        {/* Skill categories grid — equal height cards */}
         <Box
           sx={{
             display: 'grid',
@@ -256,7 +256,6 @@ export default function SkillsSection() {
           ))}
         </Box>
 
-        {/* Spoken languages — themed card, matches skill cards */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}

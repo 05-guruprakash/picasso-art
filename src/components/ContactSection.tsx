@@ -17,6 +17,7 @@ import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 
 const ACCENT = '#C8FF00';
+const FONT = '"VT323", monospace';
 
 const socials = [
   { icon: <LinkedInIcon />, label: 'LinkedIn', href: 'https://linkedin.com/in/guruprakashp' },
@@ -81,11 +82,11 @@ export default function ContactSection() {
               sx={{
                 color: ACCENT,
                 letterSpacing: '0.15em',
-                fontSize: '0.7rem',
-                fontWeight: 700,
+                fontSize: { xs: '0.85rem', md: '0.95rem' },
+                fontWeight: 400,
                 display: 'block',
                 mb: 3,
-                fontFamily: '"Inter", sans-serif',
+                fontFamily: FONT,
               }}
             >
               Let's Connect
@@ -93,11 +94,11 @@ export default function ContactSection() {
 
             <Typography
               sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '2rem', sm: '2.75rem', md: '3.75rem', lg: '4.25rem' },
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: { xs: '2.75rem', sm: '3.5rem', md: '4.5rem', lg: '5.5rem' },
                 lineHeight: 1,
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.01em',
                 mb: 4,
               }}
             >
@@ -112,12 +113,13 @@ export default function ContactSection() {
             <Typography
               sx={{
                 color: 'text.secondary',
-                fontSize: { xs: '0.9rem', md: '1rem' },
+                fontSize: { xs: '1.05rem', md: '1.2rem' },
                 maxWidth: 550,
                 mx: 'auto',
-                lineHeight: 1.7,
+                lineHeight: 1.6,
                 mb: 4,
-                fontFamily: '"Inter", sans-serif',
+                fontFamily: FONT,
+                fontWeight: 400,
               }}
             >
               I'm actively looking for software engineering internships and exciting projects.
@@ -137,14 +139,14 @@ export default function ContactSection() {
                 label="Chennai, India"
                 variant="outlined"
                 size="small"
-                sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, borderRadius: 2 }}
+                sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem', borderRadius: 2 }}
               />
               <Chip
                 icon={<WorkOutlineOutlinedIcon sx={{ fontSize: '16px !important' }} />}
                 label="Open to Internships"
                 variant="outlined"
                 size="small"
-                sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, borderRadius: 2 }}
+                sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem', borderRadius: 2 }}
               />
               <Chip
                 icon={<ScheduleOutlinedIcon sx={{ fontSize: '16px !important' }} />}
@@ -152,8 +154,9 @@ export default function ContactSection() {
                 variant="outlined"
                 size="small"
                 sx={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 500,
+                  fontFamily: FONT,
+                  fontWeight: 400,
+                  fontSize: '0.95rem',
                   borderRadius: 2,
                   borderColor: ACCENT,
                   color: ACCENT,
@@ -265,10 +268,10 @@ export default function ContactSection() {
               gap: 2,
             }}
           >
-            <Typography sx={{ color: 'text.secondary', fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem' }}>
               © {new Date().getFullYear()} Guruprakash P
             </Typography>
-            <Typography sx={{ color: 'text.secondary', fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem' }}>
               MIT Anna University — Chennai, India
             </Typography>
             <Typography
@@ -277,8 +280,9 @@ export default function ContactSection() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 0.5,
-                fontFamily: '"Inter", sans-serif',
-                fontSize: '0.8rem',
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: '0.95rem',
               }}
             >
               Built with

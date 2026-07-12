@@ -14,7 +14,7 @@ const ACCENT = '#C8FF00';
 function ScrollIndicator() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-      <Typography variant="caption" sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.65rem', fontFamily: '"Inter", sans-serif' }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', letterSpacing: '0.1em', fontSize: '0.9rem', fontFamily: '"VT323", monospace' }}>
         SCROLL
       </Typography>
       <Box sx={{ width: 1, height: 50, bgcolor: 'divider', position: 'relative', overflow: 'hidden', borderRadius: 100 }}>
@@ -115,7 +115,7 @@ export default function Hero() {
             }}
           >
             <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }} />
-            <Typography sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, fontSize: '0.7rem', color: 'text.secondary' }}>
+            <Typography sx={{ fontFamily: '"VT323", monospace', fontWeight: 400, fontSize: '0.95rem', color: 'text.secondary' }}>
               Available for work
             </Typography>
           </Box>
@@ -191,34 +191,34 @@ export default function Hero() {
             >
               <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2.5 }}>
                 <Chip
-                  icon={<LocationOnOutlinedIcon sx={{ fontSize: '14px !important' }} />}
+                  icon={<LocationOnOutlinedIcon sx={{ fontSize: '16px !important' }} />}
                   label="Chennai, India"
                   size="small"
                   variant="outlined"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, fontSize: '0.75rem', borderRadius: 2 }}
+                  sx={{ fontFamily: '"VT323", monospace', fontWeight: 400, fontSize: '0.95rem', borderRadius: 2 }}
                 />
                 <Chip
-                  icon={<CodeOutlinedIcon sx={{ fontSize: '14px !important' }} />}
+                  icon={<CodeOutlinedIcon sx={{ fontSize: '16px !important' }} />}
                   label="Software Engineer"
                   size="small"
                   variant="outlined"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, fontSize: '0.75rem', borderRadius: 2 }}
+                  sx={{ fontFamily: '"VT323", monospace', fontWeight: 400, fontSize: '0.95rem', borderRadius: 2 }}
                 />
                 <Chip
-                  icon={<SchoolOutlinedIcon sx={{ fontSize: '14px !important' }} />}
+                  icon={<SchoolOutlinedIcon sx={{ fontSize: '16px !important' }} />}
                   label="MIT, Anna University"
                   size="small"
                   variant="outlined"
-                  sx={{ fontFamily: '"Inter", sans-serif', fontWeight: 500, fontSize: '0.75rem', borderRadius: 2 }}
+                  sx={{ fontFamily: '"VT323", monospace', fontWeight: 400, fontSize: '0.95rem', borderRadius: 2 }}
                 />
               </Stack>
 
               <Typography
                 sx={{
                   color: 'text.secondary',
-                  lineHeight: 1.7,
-                  fontSize: { xs: '0.9rem', md: '1rem' },
-                  fontFamily: '"Inter", sans-serif',
+                  lineHeight: 1.6,
+                  fontSize: { xs: '1.05rem', md: '1.15rem' },
+                  fontFamily: '"VT323", monospace',
                   fontWeight: 400,
                 }}
               >

@@ -19,6 +19,8 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import { useColorMode } from '../App';
 
+const ACCENT = '#C8FF00';
+const FONT = '"VT323", monospace';
 
 const NAV_ITEMS = [
   { label: 'Work', id: 'projects' },
@@ -117,9 +119,9 @@ export default function Navbar() {
                   bgcolor: 'transparent',
                   border: 'none',
                   color: 'text.secondary',
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 500,
-                  fontSize: '0.9rem',
+                  fontFamily: FONT,
+                  fontWeight: 400,
+                  fontSize: '1.1rem',
                   cursor: 'none',
                   transition: 'color 0.2s',
                 }}
@@ -163,10 +165,10 @@ export default function Navbar() {
         <Box sx={{ p: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography
             sx={{
-              fontFamily: '"Syne", sans-serif',
-              fontWeight: 800,
-              fontSize: '1.1rem',
-              letterSpacing: '-0.03em',
+              fontFamily: FONT,
+              fontWeight: 400,
+              fontSize: '1.5rem',
+              letterSpacing: '-0.01em',
             }}
           >
             Menu
@@ -207,9 +209,9 @@ export default function Navbar() {
                     primary={item.label}
                     primaryTypographyProps={{
                       sx: {
-                        fontFamily: '"Syne", sans-serif',
-                        fontWeight: 700,
-                        fontSize: '1.25rem',
+                        fontFamily: FONT,
+                        fontWeight: 400,
+                        fontSize: '1.75rem',
                         color: 'text.primary',
                       },
                     }}
@@ -227,10 +229,11 @@ export default function Navbar() {
             variant="caption"
             sx={{
               color: 'text.secondary',
-              fontFamily: '"Inter", sans-serif',
+              fontFamily: FONT,
+              fontWeight: 400,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              fontSize: '0.7rem',
+              fontSize: '0.9rem',
             }}
           >
             Connect
@@ -245,8 +248,9 @@ export default function Navbar() {
                 gap: 1.5,
                 color: 'text.secondary',
                 textDecoration: 'none',
-                fontFamily: '"Inter", sans-serif',
-                fontSize: '0.9rem',
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: '1.05rem',
               }}
             >
               <EmailOutlinedIcon sx={{ fontSize: 18 }} />
@@ -263,8 +267,9 @@ export default function Navbar() {
                 gap: 1.5,
                 color: 'text.secondary',
                 textDecoration: 'none',
-                fontFamily: '"Inter", sans-serif',
-                fontSize: '0.9rem',
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: '1.05rem',
               }}
             >
               <LinkedInIcon sx={{ fontSize: 18 }} />
@@ -281,8 +286,9 @@ export default function Navbar() {
                 gap: 1.5,
                 color: 'text.secondary',
                 textDecoration: 'none',
-                fontFamily: '"Inter", sans-serif',
-                fontSize: '0.9rem',
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: '1.05rem',
               }}
             >
               <GitHubIcon sx={{ fontSize: 18 }} />

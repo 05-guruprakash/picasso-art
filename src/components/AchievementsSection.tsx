@@ -13,6 +13,7 @@ import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
 import SplitText from './SplitText';
 
 const ACCENT = '#C8FF00';
+const FONT = '"VT323", monospace';
 
 function AnimatedNumber({ value, suffix = '', prefix = '' }: { value: number; suffix?: string; prefix?: string }) {
   const ref = useRef(null);
@@ -45,11 +46,11 @@ function AnimatedNumber({ value, suffix = '', prefix = '' }: { value: number; su
       ref={ref}
       component="span"
       sx={{
-        fontFamily: '"Syne", sans-serif',
-        fontWeight: 800,
-        fontSize: { xs: '2rem', md: '2.75rem' },
+        fontFamily: FONT,
+        fontWeight: 400,
+        fontSize: { xs: '2.75rem', md: '3.5rem' },
         lineHeight: 0.9,
-        letterSpacing: '-0.04em',
+        letterSpacing: '-0.01em',
       }}
     >
       {prefix}{display}{suffix}
@@ -57,7 +58,6 @@ function AnimatedNumber({ value, suffix = '', prefix = '' }: { value: number; su
   );
 }
 
-// Gold medal moved to 4th slot (least emphasis position, no longer leading stat)
 const achievements = [
   {
     stat: 1,
@@ -135,22 +135,23 @@ export default function AchievementsSection() {
               sx={{
                 color: ACCENT,
                 letterSpacing: '0.15em',
-                fontSize: '0.7rem',
-                fontWeight: 700,
+                fontSize: { xs: '0.85rem', md: '0.95rem' },
+                fontWeight: 400,
                 display: 'block',
                 mb: 2,
-                fontFamily: '"Inter", sans-serif',
+                fontFamily: FONT,
               }}
             >
               Recognition
             </Typography>
             <Typography
+              variant="h2"
               sx={{
-                fontFamily: '"Syne", sans-serif',
-                fontWeight: 800,
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.75rem' },
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: { xs: '2.25rem', sm: '2.75rem', md: '3.5rem' },
                 lineHeight: 1.1,
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.01em',
               }}
             >
               <SplitText text="Achievements &" delay={0.1} />
@@ -166,9 +167,10 @@ export default function AchievementsSection() {
                 maxWidth: 500,
                 mx: 'auto',
                 color: 'text.secondary',
-                fontFamily: '"Inter", sans-serif',
-                fontSize: '0.9rem',
-                lineHeight: 1.7,
+                fontFamily: FONT,
+                fontWeight: 400,
+                fontSize: { xs: '1.05rem', md: '1.2rem' },
+                lineHeight: 1.6,
               }}
             >
               Celebrating the milestones that mark my journey of continuous learning and excellence.
@@ -228,15 +230,15 @@ export default function AchievementsSection() {
                 </Box>
                 <Typography
                   sx={{
-                    fontFamily: '"Syne", sans-serif',
-                    fontWeight: 700,
-                    fontSize: '0.9rem',
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: '1.15rem',
                     mb: 0.5,
                   }}
                 >
                   {a.label}
                 </Typography>
-                <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.78rem' }}>
+                <Typography color="text.secondary" sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '1rem' }}>
                   {a.detail}
                 </Typography>
               </Box>
@@ -264,11 +266,11 @@ export default function AchievementsSection() {
               sx={{
                 color: ACCENT,
                 letterSpacing: '0.1em',
-                fontSize: '0.65rem',
-                fontWeight: 700,
+                fontSize: { xs: '0.8rem', md: '0.9rem' },
+                fontWeight: 400,
                 display: 'block',
                 mb: 3,
-                fontFamily: '"Inter", sans-serif',
+                fontFamily: FONT,
               }}
             >
               Additional Highlights
@@ -281,10 +283,10 @@ export default function AchievementsSection() {
               <Stack direction="row" alignItems="flex-start" gap={1.5}>
                 <GroupsOutlinedIcon sx={{ fontSize: 20, color: ACCENT, mt: 0.25 }} />
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontFamily: '"Inter", sans-serif', fontSize: '0.9rem', mb: 0.25 }}>
+                  <Typography sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '1.05rem', mb: 0.25 }}>
                     Personality Development Association
                   </Typography>
-                  <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+                  <Typography color="text.secondary" sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem' }}>
                     Front-end Developer & UI Designer
                   </Typography>
                 </Box>
@@ -292,10 +294,10 @@ export default function AchievementsSection() {
               <Stack direction="row" alignItems="flex-start" gap={1.5}>
                 <SportsBasketballOutlinedIcon sx={{ fontSize: 20, color: ACCENT, mt: 0.25 }} />
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontFamily: '"Inter", sans-serif', fontSize: '0.9rem', mb: 0.25 }}>
+                  <Typography sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '1.05rem', mb: 0.25 }}>
                     National Sports Organisation
                   </Typography>
-                  <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+                  <Typography color="text.secondary" sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem' }}>
                     Active member promoting fitness and teamwork
                   </Typography>
                 </Box>
@@ -303,10 +305,10 @@ export default function AchievementsSection() {
               <Stack direction="row" alignItems="flex-start" gap={1.5}>
                 <CodeOutlinedIcon sx={{ fontSize: 20, color: ACCENT, mt: 0.25 }} />
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontFamily: '"Inter", sans-serif', fontSize: '0.9rem', mb: 0.25 }}>
+                  <Typography sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '1.05rem', mb: 0.25 }}>
                     Technical Symposiums
                   </Typography>
-                  <Typography color="text.secondary" sx={{ fontFamily: '"Inter", sans-serif', fontSize: '0.8rem' }}>
+                  <Typography color="text.secondary" sx={{ fontFamily: FONT, fontWeight: 400, fontSize: '0.95rem' }}>
                     Paper presentations on emerging technologies
                   </Typography>
                 </Box>
