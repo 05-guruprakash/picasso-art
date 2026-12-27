@@ -3,9 +3,9 @@ export const me = {
   email: 'guruprakashramya@gmail.com',
   resume: '', // e.g. '/resume.pdf' after adding it to public/
   links: [
-    ['GitHub', 'https://github.com/guruprakashp'],
-    ['LinkedIn', 'https://linkedin.com/in/guruprakashp'],
-    ['LeetCode', 'https://leetcode.com/guruprakashp'],
+    ['GitHub', 'https://github.com/05-guruprakash'],
+    ['LinkedIn', 'https://www.linkedin.com/in/guru-prakash-490691268'],
+    ['LeetCode', 'https://leetcode.com/u/zappyy/'],
   ],
 };
 
