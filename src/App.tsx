@@ -1,98 +1,59 @@
-import { createContext, useContext, useState, useMemo, useCallback, useEffect } from 'react';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import Box from '@mui/material/Box';
-import { lightTheme, darkTheme } from './theme';
-import CustomCursor from './components/CustomCursor';
-import ScrollProgress from './components/ScrollProgress';
-import LoadingScreen from './components/LoadingScreen';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
-import ProjectsSection from './components/ProjectsSection';
-import SkillsSection from './components/SkillsSection';
-import AchievementsSection from './components/AchievementsSection';
-import ContactSection from './components/ContactSection';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
+import { Home, Work, About, Contact } from './pages';
 
-type ColorMode = 'light' | 'dark';
+const routes = [
+  { path: '/', label: 'Intro', Page: Home },
+  { path: '/work', label: 'Work', Page: Work },
+  { path: '/about', label: 'About', Page: About },
+  { path: '/contact', label: 'Contact', Page: Contact },
+];
 
-export const ColorModeContext = createContext<{
-  mode: ColorMode;
-  toggleMode: () => void;
-}>({ mode: 'dark', toggleMode: () => {} });
-
-export function useColorMode() {
-  return useContext(ColorModeContext);
+function morph(update: () => void) {
+  if (document.startViewTransition) document.startViewTransition(() => flushSync(update));
+  else update();
 }
 
-function getInitialMode(): ColorMode {
-  try {
-    const stored = localStorage.getItem('color-mode') as ColorMode | null;
-    if (stored === 'light' || stored === 'dark') return stored;
-    return 'dark';
-  } catch {
-    return 'dark';
-  }
+function savedTheme() {
+  try { return localStorage.getItem('theme') || 'light'; } catch { return 'light'; }
 }
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [mode, setMode] = useState<ColorMode>(getInitialMode);
-
-  const toggleMode = useCallback(() => {
-    setMode((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      try { localStorage.setItem('color-mode', next); } catch {}
-      return next;
-    });
-  }, []);
+  const [path, setPath] = useState(location.pathname);
+  const [theme, setTheme] = useState(savedTheme);
+  const { Page, label } = routes.find(r => r.path === path) ?? routes[0];
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', mode);
-    document.body.style.cursor = 'none';
-  }, [mode]);
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch { /* storage blocked */ }
+  }, [theme]);
 
-  const theme = useMemo(() => (mode === 'dark' ? darkTheme : lightTheme), [mode]);
+  useEffect(() => {
+    const onPop = () => morph(() => setPath(location.pathname));
+    addEventListener('popstate', onPop);
+    return () => removeEventListener('popstate', onPop);
+  }, []);
 
-  if (isLoading) {
-    return (
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-          <LoadingScreen onComplete={() => setIsLoading(false)} />
-        </Box>
-      </ThemeProvider>
-    );
-  }
+  const go = (e: MouseEvent, to: string) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (to === path) return;
+    history.pushState(null, '', to);
+    morph(() => { setPath(to); scrollTo({ top: 0, behavior: 'instant' }); });
+  };
 
   return (
-    <ColorModeContext.Provider value={{ mode, toggleMode }}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Box
-          sx={{
-            minHeight: '100vh',
-            width: '100%',
-            overflowX: 'hidden',
-            bgcolor: 'background.default',
-            color: 'text.primary',
-            position: 'relative',
-            transition: 'background-color 0.5s ease, color 0.5s ease',
-          }}
-        >
-          <CustomCursor />
-          <ScrollProgress />
-          <Navbar />
-          <Box component="main" sx={{ position: 'relative', zIndex: 1, width: '100%', overflowX: 'hidden' }}>
-            <Hero />
-            <AboutSection />
-            <ProjectsSection />
-            <SkillsSection />
-            <AchievementsSection />
-            <ContactSection />
-          </Box>
-        </Box>
-      </ThemeProvider>
-    </ColorModeContext.Provider>
+    <>
+      <nav>
+        {routes.map(r => (
+          <a key={r.path} href={r.path} onClick={e => go(e, r.path)}
+             aria-current={r.label === label ? 'page' : undefined}>{r.label}</a>
+        ))}
+        <button onClick={() => morph(() => setTheme(theme === 'light' ? 'dark' : 'light'))}>
+          {theme === 'light' ? 'Dark' : 'Light'} mode
+        </button>
+      </nav>
+      <main><Page go={go} /></main>
+    </>
   );
 }
