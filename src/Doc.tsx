@@ -3,6 +3,7 @@ import { motion, useSpring } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { FaPlay, FaStop, FaXmark, FaWandMagicSparkles } from 'react-icons/fa6';
 import Eyes, { type Mood } from './Eyes';
+import { sentiment } from './mood';
 import { me, education, projects, skills, highlights } from './data';
 
 const tour = [
@@ -41,14 +42,33 @@ export function Guide() {
   const ex = useSpring(0), ey = useSpring(0);
   const running = t >= 0, step = running ? Math.floor(t / STOP) : -1;
   const open = hover || running || ask;
-  const mood: Mood = sad ? 'cry' : running || ask ? 'talk' : hover ? 'happy' : asleep ? 'sleep' : 'idle';
+  const [emotion, setEmotion] = useState<Mood | null>(null);
+  const mood: Mood = emotion ?? (sad ? 'cry' : hover ? 'hover' : asleep && !open ? 'sleep' : 'idle');
+  useEffect(() => {
+    if (!emotion) return;
+    const c = setTimeout(() => setEmotion(null), 2500);
+    return () => clearTimeout(c);
+  }, [emotion]);
+  useEffect(() => {
+    const react = (e: Event) => setEmotion((e as CustomEvent<Mood>).detail);
+    const link = (e: MouseEvent) => {
+      const a = (e.target as Element).closest('a');
+      if (a) setEmotion(a.href.startsWith('mailto:') ? 'love' : 'wow');
+    };
+    // now and then Doc looks around, fascinated
+    const spark = setInterval(() => { if (Math.random() < 0.4) setEmotion('wow'); }, 12000);
+    addEventListener('doc-mood', react); addEventListener('click', link);
+    return () => { clearInterval(spark); removeEventListener('doc-mood', react); removeEventListener('click', link); };
+  }, []);
   const width = ask ? 440 : 350;
   const go = (id: string) => lenis?.scrollTo(`#${id}`, { duration: 1.6 });
   const answer = (q: string) => {
     const hit = facts.find(f => f[0].test(q));
     setReply(hit ? hit[2] : 'That isn’t on this site. Try projects, stack, education, books or contact.');
     if (hit) go(hit[1]);
-    setSad(!hit);
+    const praise = /good|great|nice|awesome|cool|love|amazing|thank|bad|worst|boring|ugly|hate/i.test(q);
+    setSad(!hit && !praise);
+    if (praise) { setEmotion(sentiment(q)); setReply(sentiment(q) === 'cry' ? 'Sorry to hear that.' : 'Thank you!'); setText(''); return; }
     setText('');
   };
 

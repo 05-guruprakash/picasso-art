@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { feel, sentiment } from './mood';
 
 const API = 'https://firestore.googleapis.com/v1/projects/portfolio-5dd32/databases/(default)/documents/tiles';
 const colors = ['#2E2EFF', '#E0245E', '#F28C28', '#00876F', '#7A3FD1', '#1F4D40'];
@@ -66,7 +67,7 @@ export default function Billboard() {
       const fields = { name: { stringValue: tile.name }, text: { stringValue: tile.text }, color: { stringValue: color }, at: { timestampValue: new Date().toISOString() } };
       const r = await fetch(API, { method: 'POST', body: JSON.stringify({ fields }) });
       if (!r.ok) throw new Error();
-      localStorage.setItem('tile', String(used + 1)); setUsed(used + 1); setText('');
+      localStorage.setItem('tile', String(used + 1)); setUsed(used + 1); setText(''); feel(sentiment(tile.text));
       setTiles(t => [{ id: String(Date.now()), ...tile }, ...t]);
     } catch { setError('Couldn’t add your tile. Please try again.'); }
     setBusy(false);

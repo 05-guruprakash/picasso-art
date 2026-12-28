@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const hues = ['#f28c28', '#e4572e', '#e8798f', '#f6c945', '#8fb8d8', '#f3c6b4'];
 const S = 8;
@@ -53,10 +53,12 @@ function Flowers() {
 }
 
 export default function Footer() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
   return (
     <footer>
       <Flowers />
-      <p className="px-6 py-3 pr-20 text-center text-sm text-dim">It’s {new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })} in India. © {new Date().getFullYear()} Guruprakash P</p>
+      <p className="px-6 py-3 pr-20 text-center text-sm text-dim">It’s {now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true })} in Chennai. © {new Date().getFullYear()} Guruprakash P</p>
     </footer>
   );
 }

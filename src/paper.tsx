@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { FaPaperPlane } from 'react-icons/fa6';
 
 export type Phase = 'load' | 'fly' | 'site';
 type P = { x: number; y: number; vx: number; vy: number; s: number; hue: string; extra: boolean; crane: boolean };
 const hues = ['#0a84ff', '#ff6b4a', '#ffb020', '#30b0a0', '#8e8cff'];
+const petals = ['#f28c28', '#e4572e', '#e8798f', '#f6c945', '#8fb8d8', '#f3c6b4'];
 const make = (x: number, y: number, extra = true): P => ({ x, y, extra, crane: Math.random() < 0.45, vx: 1 + Math.random() * 1.5, vy: Math.random() - 0.5, s: 7 + Math.random() * 11, hue: hues[Math.floor(Math.random() * 5)] });
+const shape = ['..ppp..', '..ppp..', 'ppyyypp', 'ppyyypp', 'ppyyypp', '..ppp..', '..ppp..'];
 
 export function Planes({ phase }: { phase: Phase }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -15,12 +17,13 @@ export function Planes({ phase }: { phase: Phase }) {
     const el = ref.current!, c = el.getContext('2d')!;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let planes = Array.from({ length: 45 }, (_, i) => make(Math.random() * innerWidth, Math.random() * innerHeight, i > 9));
+    let flowers: { x: number; y: number; born: number; hue: string }[] = [];
     let id = 0, t = 0;
-    const down = (e: PointerEvent) => { if (mode.current === 'site') for (let i = 0; i < 7; i++) planes.push({ ...make(e.clientX, e.clientY), vx: Math.random() * 8 - 4, vy: Math.random() * -6 }); };
-    addEventListener('pointerdown', down);
+    const click = (e: MouseEvent) => { if (mode.current === 'site' && !matchMedia('(pointer: coarse), (max-width: 767px)').matches) flowers.push({ x: e.clientX, y: e.clientY, born: performance.now(), hue: petals[Math.floor(Math.random() * petals.length)] }); };
+    addEventListener('click', click);
     const tri = (...p: number[]) => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.lineTo(p[4], p[5]); c.fill(); };
     const frame = () => {
-      const w = innerWidth, h = innerHeight, d = devicePixelRatio, m = mode.current;
+      const w = innerWidth, h = innerHeight, d = devicePixelRatio, m = mode.current, now = performance.now();
       if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) { el.width = w * d; el.height = h * d; }
       c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); t += 0.016;
       planes = planes.filter(p => {
@@ -48,37 +51,24 @@ export function Planes({ phase }: { phase: Phase }) {
         c.restore();
         return true;
       });
+      // one pixel flower per click: pops in, stays, then fades
+      flowers = flowers.filter(f => now - f.born < 2600);
+      for (const f of flowers) {
+        const age = now - f.born, size = 5 * Math.min(1, age / 200);
+        c.globalAlpha = Math.min(1, (2600 - age) / 1200);
+        shape.forEach((row, y) => [...row].forEach((k, x) => {
+          if (k === '.') return;
+          c.fillStyle = k === 'p' ? f.hue : '#7a3f1d';
+          c.fillRect(f.x + (x - 3.5) * size, f.y + (y - 3.5) * size, size - 0.5, size - 0.5);
+        }));
+      }
+      c.globalAlpha = 1;
       id = requestAnimationFrame(frame);
     };
     frame();
-    return () => { cancelAnimationFrame(id); removeEventListener('pointerdown', down); };
+    return () => { cancelAnimationFrame(id); removeEventListener('click', click); };
   }, []);
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60] h-full w-full" />;
-}
-
-const Digit = ({ d }: { d: number }) => (
-  <span className="inline-block h-[1em] overflow-hidden">
-    <span className="flex flex-col transition-transform duration-300" style={{ transform: `translateY(-${d}em)` }}>
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => <span key={i} className="h-[1em]">{i}</span>)}
-    </span>
-  </span>
-);
-
-export function Intro({ done }: { done: () => void }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    const a = animate(0, 100, { duration: 2.6, ease: 'easeInOut', onUpdate: v => setN(Math.round(v)), onComplete: done });
-    return () => a.stop();
-  }, [done]);
-  return (
-    <motion.div initial={{ clipPath: 'circle(150% at 100% 0%)' }} exit={{ clipPath: 'circle(0% at 100% 0%)' }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-card">
-      <div className="flex text-8xl leading-none font-extralight tabular-nums" aria-label={`${n}%`}>
-        {String(n).padStart(3, '0').split('').map((d, i) => <Digit key={i} d={Number(d)} />)}
-      </div>
-      <span className="h-0.5 w-56 origin-left bg-blue" style={{ transform: `scaleX(${n / 100})` }} />
-    </motion.div>
-  );
 }
 
 export function Flight() {

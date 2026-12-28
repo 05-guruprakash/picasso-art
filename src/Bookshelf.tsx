@@ -35,7 +35,14 @@ export default function Bookshelf() {
                 <span className="font-semibold [writing-mode:vertical-rl]">{k.title}</span>
                 <span className="text-xs opacity-80 [writing-mode:vertical-rl]">{k.by}</span>
               </span>
-              <img src={`/books/${k.file}-spine.jpg`} alt="" onError={e => { e.currentTarget.style.display = 'none'; }} className="absolute inset-0 size-full rounded-sm object-fill" />
+              <img src={`/books/${k.file}-spine.png`} alt="" className="absolute inset-0 size-full rounded-sm object-fill opacity-0" onLoad={e => {
+                // fit the book to the picture's shape, then hide the drawn lettering
+                const img = e.currentTarget, book = img.parentElement!;
+                book.style.width = `${Math.min(90, Math.max(36, book.offsetHeight * img.naturalWidth / img.naturalHeight))}px`;
+                book.style.background = 'none';
+                (img.previousElementSibling as HTMLElement).style.display = 'none';
+                img.style.opacity = '1';
+              }} />
             </motion.button>
           ))}
         </div>

@@ -20,3 +20,14 @@ h1, h2, h3 { letter-spacing:-0.02em; font-weight:500; }
 main .rounded-3xl, main .rounded-2xl, main a.rounded-lg, main a.rounded-full { transition:border-color .3s, color .3s; }
 main .rounded-3xl:hover, main .rounded-2xl:hover { border-color:#2E2EFF; }
 main a.rounded-lg:hover, main a.rounded-full:not(.bg-blue):hover { border-color:#2E2EFF; color:#2E2EFF; }
+
+/* phones */
+@media (max-width: 640px) {
+  main section { padding-inline:1rem; }
+  main section > h2 { font-size:2.25rem; }
+  main .rounded-3xl { padding:1.25rem; }
+  #Home { padding-top:5.5rem; align-content:center; }
+  #Home canvas { height:42vh; }
+  #Bookshelf .grid > .w-fit { margin-inline:auto; }
+  button[aria-label="Toggle theme"] { padding:.75rem; }
+}
