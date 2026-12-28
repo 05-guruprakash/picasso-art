@@ -6,7 +6,7 @@ import { me } from './data';
 
 const hues = ['#f28c28', '#e4572e', '#e8798f', '#f6c945', '#8fb8d8', '#f3c6b4'];
 
-function Stitches({ className, bloom = false }: { className: string; bloom?: boolean }) {
+export function Stitches({ className, bloom = false }: { className: string; bloom?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = ref.current!, c = el.getContext('2d')!, S = 8, start = performance.now();
