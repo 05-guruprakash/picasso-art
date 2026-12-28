@@ -1,18 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
-:root { --paper:#f5f5f7; --card:#fff; --ink:#1d1d1f; --dim:#6e6e73; --line:#dedee3; --blue:#3654e6; }
-[data-theme='dark'] { --paper:#000; --card:#111113; --ink:#f5f5f7; --dim:#98989f; --line:#2a2a2e; --blue:#8b9dff; }
+:root { --paper:#f4f3ff; --card:#fff; --ink:#16123a; --dim:#5d5a80; --line:#dcd8ff; --blue:#2E2EFF; }
+[data-theme='dark'] { --paper:#000; --card:#000; --ink:#fff; --dim:#a3a3a3; --line:#262626; }
+/* the dock is always the opposite of the page */
+.dock { --card:#000; --paper:#161616; --ink:#fff; --line:#333; }
+[data-theme='dark'] .dock { --card:#fff; --paper:#f2f2f2; --ink:#000; --line:#ddd; }
 @theme inline {
   --color-paper:var(--paper); --color-card:var(--card); --color-ink:var(--ink);
   --color-dim:var(--dim); --color-line:var(--line); --color-blue:var(--blue);
-  --font-sans:'Schibsted Grotesk', sans-serif;
+  --font-sans:'Outfit', sans-serif;
 }
 body { background:var(--paper); color:var(--ink); overflow-x:clip; -webkit-font-smoothing:antialiased; }
-h1, h2, h3 { letter-spacing:-0.03em; font-weight:600; }
+h1, h2, h3 { letter-spacing:-0.02em; font-weight:500; }
 * { scrollbar-width:none; } *::-webkit-scrollbar { display:none; }
 .u { background:repeating-linear-gradient(90deg, var(--blue) 0 7px, transparent 7px 11px) left bottom / 0% 2px no-repeat; padding-bottom:3px; transition:background-size .5s; }
 .u:hover, .group:hover .u { background-size:100% 2px; }
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
-@keyframes edge { 0%,100% { border-color:#3654e6; box-shadow:0 0 24px #3654e655; } 33% { border-color:#ee6c4d; box-shadow:0 0 24px #ee6c4d55; } 66% { border-color:#2a9d8f; box-shadow:0 0 24px #2a9d8f55; } }
-main .rounded-3xl:hover, main .rounded-2xl:hover, main a.rounded-full:hover { animation:edge 2.4s linear infinite; }
+main .rounded-3xl, main .rounded-2xl, main a.rounded-lg, main a.rounded-full { transition:border-color .3s, color .3s; }
+main .rounded-3xl:hover, main .rounded-2xl:hover { border-color:#2E2EFF; }
+main a.rounded-lg:hover, main a.rounded-full:not(.bg-blue):hover { border-color:#2E2EFF; color:#2E2EFF; }

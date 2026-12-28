@@ -2,91 +2,106 @@ import { useEffect, useState } from 'react';
 import { motion, useSpring } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { FaPlay, FaStop, FaXmark, FaWandMagicSparkles } from 'react-icons/fa6';
-import { me } from './data';
+import Eyes, { type Mood } from './Eyes';
+import { me, education, projects, skills, highlights } from './data';
 
-type Mood = 'idle' | 'happy' | 'cry';
-const tour = ['Home', 'Work', 'Activity', 'Stack', 'About', 'Contact'];
-const lines = ['Brush the flowers.', 'Five projects.', 'Live coding activity.', 'His toolbox.', 'Paper to IT.', 'Say hello!'];
-const faq = [
-  { q: 'Projects?', k: /project|built|work|kibo|club|fin|clean|tournament/i, go: 'Work', a: 'Tournament of Strategies, Kibo, Clubby Club, FinGrid and CleanMaxx.' },
-  { q: 'Stack?', k: /stack|skill|tech|language/i, go: 'Stack', a: 'Go, Java, Python, C++, JavaScript, React, NestJS and PostgreSQL.' },
-  { q: 'Education?', k: /study|college|educat|cgpa|diploma/i, go: 'About', a: 'B.Tech IT at MIT, Anna University, CGPA 9.02.' },
-  { q: 'Contact?', k: /intern|hire|contact|mail|job/i, go: 'Contact', a: `Write to ${me.email}.` },
+const tour = [
+  ['Home', 'Brush the flowers, they grow back.'], ['Work', 'Five projects.'], ['Activity', 'GitHub and LeetCode activity.'],
+  ['Stack', 'The tools Guru builds with.'], ['Bookshelf', 'Pick a book.'], ['About', 'From paper technology to IT.'], ['Contact', 'Liked it? Send a note.'],
 ];
 
-function Eye({ mood, x, y }: { mood: Mood; x: ReturnType<typeof useSpring>; y: ReturnType<typeof useSpring> }) {
-  if (mood === 'happy') return <motion.span initial={{ y: 4 }} animate={{ y: [0, -3, 0] }} transition={{ duration: 0.8, repeat: Infinity }} className="h-3 w-5 rounded-t-full border-x-3 border-t-3 border-ink" />;
-  return (
-    <span className="relative">
-      <motion.span className="grid size-5 place-items-center rounded-full border-2 border-ink bg-white" animate={{ scaleY: [1, 1, 0.1, 1] }} transition={{ duration: 3.5, times: [0, 0.92, 0.96, 1], repeat: Infinity }}>
-        <motion.span style={{ x, y }} className="size-2 rounded-full bg-black" />
-      </motion.span>
-      {mood === 'cry' && [0, 0.5].map(d => <motion.span key={d} className="absolute top-4 left-1.5 h-2 w-1.5 rounded-full bg-sky-400" animate={{ y: [0, 16], opacity: [1, 0] }} transition={{ duration: 1, delay: d, repeat: Infinity }} />)}
-    </span>
-  );
-}
+type Fact = [RegExp, string, string];
+const facts: Fact[] = [
+  ...projects.map((p): Fact => [new RegExp(p.name.replace(' ', ' ?'), 'i'), 'Work', `${p.name}: ${p.summary} ${p.detail} Built with ${p.stack}.`]),
+  [/kibo|desktop|electron/i, 'Work', 'Kibo is a desktop companion app built with Electron, React and TypeScript.'],
+  [/project|built|work/i, 'Work', 'Tournament of Strategies, Kibo, Clubby Club, FinGrid and CleanMaxx.'],
+  [/stack|skill|tech|language|tool|know/i, 'Stack', Object.entries(skills).map(([k, v]) => `${k}: ${v}.`).join(' ')],
+  [/study|college|educat|cgpa|diploma|degree|university/i, 'About', education.map(([s, c, w]) => `${c} at ${s} (${w}).`).join(' ')],
+  [/achieve|leetcode|podium|secretary|pda|nso|sigma|nptel|certif|about|who/i, 'About', highlights.join('. ') + '.'],
+  [/github|activity|graph/i, 'Activity', 'The Activity section shows his GitHub and LeetCode graphs for the last year.'],
+  [/book|read|habit|deep work/i, 'Bookshelf', 'His shelf has Atomic Habits by James Clear and Deep Work by Cal Newport.'],
+  [/visit|view/i, 'Visitors', 'The Visitors section shows views from the last 7 days and the latest visit.'],
+  [/contact|mail|hire|intern|job|reach|linkedin/i, 'Contact', `Open to internships. Write to ${me.email} or use the message box. GitHub and LinkedIn links are there too.`],
+  [/name|guru|he\b/i, 'Home', `${me.name} is an IT student at MIT, Anna University, and a backend developer.`],
+];
+const chips = ['Projects', 'Stack', 'Education', 'Achievements', 'Contact'];
+const STOP = 5, TOTAL = tour.length * STOP;
+const clock = (s: number) => `0:${String(s).padStart(2, '0')}`;
+const ease = { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };
 
 export function Guide() {
   const lenis = useLenis();
   const [t, setT] = useState(-1);
   const [hover, setHover] = useState(false);
   const [ask, setAsk] = useState(false);
-  const [sad, setSad] = useState('');
+  const [asleep, setAsleep] = useState(false);
   const [text, setText] = useState('');
-  const [reply, setReply] = useState('Ask me about Guru.');
-  const x = useSpring(0), y = useSpring(0);
-  const running = t >= 0, step = running ? Math.floor(t / 5) : -1;
+  const [reply, setReply] = useState('Ask me about Guru. I answer only from this site.');
+  const [sad, setSad] = useState(false);
+  const ex = useSpring(0), ey = useSpring(0);
+  const running = t >= 0, step = running ? Math.floor(t / STOP) : -1;
   const open = hover || running || ask;
-  const mood: Mood = sad ? 'cry' : hover || running ? 'happy' : 'idle';
+  const mood: Mood = sad ? 'cry' : running || ask ? 'talk' : hover ? 'happy' : asleep ? 'sleep' : 'idle';
+  const width = ask ? 440 : 350;
   const go = (id: string) => lenis?.scrollTo(`#${id}`, { duration: 1.6 });
   const answer = (q: string) => {
-    const hit = faq.find(f => f.k.test(q));
-    setReply(hit ? hit.a : 'I don’t know that one, sorry.');
-    setSad(hit ? '' : 'I couldn’t answer you');
-    if (hit) go(hit.go);
+    const hit = facts.find(f => f[0].test(q));
+    setReply(hit ? hit[2] : 'That isn’t on this site. Try projects, stack, education, books or contact.');
+    if (hit) go(hit[1]);
+    setSad(!hit);
     setText('');
   };
 
   useEffect(() => {
-    let timer = 0;
-    const look = (e?: PointerEvent) => {
-      if (e) { x.set((e.clientX / innerWidth - 0.5) * 6); y.set((e.clientY / innerHeight - 0.2) * 4); setSad(s => (s === 'I miss you' ? '' : s)); }
-      clearTimeout(timer); timer = window.setTimeout(() => setSad('I miss you'), 15000);
+    if (!sad) return;
+    const c = setTimeout(() => setSad(false), 4000);
+    return () => clearTimeout(c);
+  }, [sad]);
+  useEffect(() => {
+    let timer = window.setTimeout(() => setAsleep(true), 8000);
+    const look = (e: PointerEvent) => {
+      ex.set((e.clientX / innerWidth - 0.5) * 6); ey.set((e.clientY / innerHeight - 0.2) * 4);
+      setAsleep(false); clearTimeout(timer); timer = window.setTimeout(() => setAsleep(true), 8000);
     };
-    look(); addEventListener('pointermove', look);
+    addEventListener('pointermove', look);
     return () => { removeEventListener('pointermove', look); clearTimeout(timer); };
-  }, [x, y]);
+  }, [ex, ey]);
   useEffect(() => {
     if (!running) return;
-    const i = setInterval(() => setT(v => (v >= 29 ? -1 : v + 1)), 1000);
+    const i = setInterval(() => setT(v => (v + 1 >= TOTAL ? -1 : v + 1)), 1000);
     return () => clearInterval(i);
   }, [running]);
-  useEffect(() => { if (step >= 0) lenis?.scrollTo(`#${tour[step]}`, { duration: 1.6 }); }, [step, lenis]);
+  useEffect(() => { if (step >= 0) lenis?.scrollTo(`#${tour[step][0]}`, { duration: 1.6 }); }, [step, lenis]);
 
-  const pill = 'flex cursor-pointer items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs hover:border-blue hover:text-blue';
+  const pill = 'flex cursor-pointer items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs transition-colors hover:border-blue hover:text-blue';
   return (
-    <motion.div onPointerEnter={e => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={e => { if (e.pointerType === 'mouse') { setHover(false); setSad(''); } }}
-      initial={false} animate={{ width: ask ? 440 : open ? 340 : 190 }}
-      className="fixed inset-x-0 top-3 z-40 mx-auto max-w-[94vw] overflow-hidden rounded-3xl border border-line bg-card/90 p-3 text-ink shadow-2xl backdrop-blur-xl">
+    <motion.div onPointerEnter={e => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={e => e.pointerType === 'mouse' && setHover(false)}
+      initial={false} animate={{ width: open ? width : 150 }} transition={ease}
+      className="dock fixed inset-x-0 top-3 z-40 mx-auto max-w-[94vw] overflow-hidden rounded-3xl border border-line bg-card p-3 text-ink shadow-2xl">
       <div className="flex items-center gap-2">
         <button onClick={() => setHover(!hover)} aria-expanded={open} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left text-sm">
-          <span className="flex h-6 items-center gap-1.5"><Eye mood={mood} x={x} y={y} /><Eye mood={mood} x={x} y={y} /></span>
-          <span aria-live="polite" className="truncate">{sad || (running ? lines[step] : open ? 'Hi, I’m Doc!' : 'Doc')}</span>
+          <Eyes mood={mood} x={ex} y={ey} />
+          <span aria-live="polite" className="truncate">{running ? tour[step][1] : open ? 'Hi, I’m Doc!' : asleep ? 'Doc  z z' : 'Doc'}</span>
         </button>
-        {ask && <button aria-label="Close" onClick={() => { setAsk(false); setHover(false); setSad(''); }} className={pill}><FaXmark /></button>}
+        {ask && <button onClick={() => { setAsk(false); setHover(false); }} aria-label="Close" className={pill}><FaXmark /></button>}
       </div>
-      <motion.div initial={false} animate={{ height: open ? 'auto' : 0 }} inert={!open} className="overflow-hidden">
-        <div className="flex flex-wrap gap-2 pt-2">
-          <button onClick={() => { setAsk(false); setSad(running ? 'You left my tour' : ''); setT(running ? -1 : 0); }} className={pill}>{running ? <><FaStop />0:{String(t).padStart(2, '0')} / 0:30</> : <><FaPlay />Tour · 0:30</>}</button>
-          <button onClick={() => { setT(-1); setAsk(true); }} className={pill}><FaWandMagicSparkles />Ask Doc</button>
-        </div>
-        {ask ? (
-          <div className="pt-2">
-            <p aria-live="polite" className="min-h-16 rounded-2xl bg-paper p-3 text-sm">{reply}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">{faq.map(f => <button key={f.q} onClick={() => answer(f.q)} className={pill}>{f.q}</button>)}</div>
-            <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && text.trim() && answer(text)} aria-label="Ask Doc" placeholder="Type, then press Enter" className="mt-2 w-full rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none focus:border-blue" />
+      <motion.div initial={false} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }} transition={ease} inert={!open} className="overflow-hidden">
+        {/* fixed width stops the buttons re-wrapping while the dock grows */}
+        <div style={{ width: `calc(min(${width}px, 94vw) - 26px)` }}>
+          <div className="flex flex-wrap items-center gap-2 pt-2">
+            <button onClick={() => { setAsk(false); setSad(running); setT(running ? -1 : 0); }} className={pill}>{running ? <><FaStop />{clock(t)} / {clock(TOTAL)}</> : <><FaPlay />Tour · {clock(TOTAL)}</>}</button>
+            <button onClick={() => { setT(-1); setAsk(true); }} className={`${pill} !bg-blue !text-white`}><FaWandMagicSparkles />Ask Doc</button>
           </div>
-        ) : <div className="mt-2 flex flex-wrap gap-1.5">{tour.map(id => <button key={id} onClick={() => { setT(-1); go(id); }} className={pill}>{id}</button>)}</div>}
+          {ask ? (
+            <div data-lenis-prevent className="pt-3">
+              <p aria-live="polite" className="max-h-40 min-h-20 overflow-y-auto rounded-2xl bg-paper p-4 text-sm">{reply}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">{chips.map(c => <button key={c} onClick={() => answer(c)} className={pill}>{c}</button>)}</div>
+              <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && text.trim() && answer(text)} aria-label="Ask Doc" placeholder="Type a question, press Enter" className="mt-2 w-full rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none focus:border-blue" />
+            </div>
+          ) : (
+            <div className="mt-2 flex flex-wrap gap-1.5">{tour.map(([id]) => <button key={id} onClick={() => { setT(-1); go(id); }} className={pill}>{id}</button>)}</div>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );
