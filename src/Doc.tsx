@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useSpring } from 'motion/react';
 import { useLenis } from 'lenis/react';
-import { FaPlay, FaStop, FaXmark, FaWandMagicSparkles } from 'react-icons/fa6';
+import { FaPlay, FaStop, FaXmark, FaRotateRight, FaWandMagicSparkles } from 'react-icons/fa6';
 import Eyes, { type Mood } from './Eyes';
 import { sentiment } from './mood';
 import { me, education, projects, skills, highlights } from './data';
+
+// croissantDB server address. Empty means Doc uses only the local facts below.
+const API = import.meta.env.VITE_CHAT_URL ?? '';
 
 const tour = [
   ['Home', 'Brush the flowers, they grow back.'], ['Work', 'Five projects.'], ['Activity', 'GitHub and LeetCode activity.'],
@@ -30,6 +33,18 @@ const STOP = 5, TOTAL = tour.length * STOP;
 const clock = (s: number) => `0:${String(s).padStart(2, '0')}`;
 const ease = { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };
 
+type Msg = { from: 'doc' | 'you'; text: string };
+const hello: Msg = { from: 'doc', text: 'Ask me about Guru and his projects.' };
+
+// Doc picks one of these when it has no answer
+const unknown = [
+  'Hmm, I don’t know that one yet.',
+  'That’s not in my notes. Try asking about a project!',
+  'You got me there. Ask Guru through the contact box.',
+  'I’m not sure. I know about Guru’s projects, skills and studies.',
+  'No idea yet! Maybe rephrase it?',
+];
+
 export function Guide() {
   const lenis = useLenis();
   const [t, setT] = useState(-1);
@@ -37,18 +52,31 @@ export function Guide() {
   const [ask, setAsk] = useState(false);
   const [asleep, setAsleep] = useState(false);
   const [text, setText] = useState('');
-  const [reply, setReply] = useState('Ask me about Guru. I answer only from this site.');
+  const [log, setLog] = useState<Msg[]>([hello]);
+  const chat = useRef(0); // goes up on reset, so old replies are dropped
+  const [loading, setLoading] = useState(false);
   const [sad, setSad] = useState(false);
+  const end = useRef<HTMLDivElement>(null);
   const ex = useSpring(0), ey = useSpring(0);
   const running = t >= 0, step = running ? Math.floor(t / STOP) : -1;
   const open = hover || running || ask;
   const [emotion, setEmotion] = useState<Mood | null>(null);
-  const mood: Mood = emotion ?? (sad ? 'cry' : hover ? 'hover' : asleep && !open ? 'sleep' : 'idle');
+  const mood: Mood = loading ? 'hover' : emotion ?? (sad ? 'cry' : hover ? 'hover' : asleep && !open ? 'sleep' : 'idle');
   useEffect(() => {
     if (!emotion) return;
     const c = setTimeout(() => setEmotion(null), 2500);
     return () => clearTimeout(c);
   }, [emotion]);
+  // thinking: the same eyes, looking up from side to side
+  useEffect(() => {
+    if (!loading) return;
+    let side = 1;
+    const think = () => { side = -side; ex.set(side * 3); ey.set(-2.5); };
+    think();
+    const i = setInterval(think, 450);
+    return () => { clearInterval(i); ex.set(0); ey.set(0); };
+  }, [loading, ex, ey]);
+  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [log, loading, ask]);
   useEffect(() => {
     const react = (e: Event) => setEmotion((e as CustomEvent<Mood>).detail);
     const link = (e: MouseEvent) => {
@@ -60,16 +88,61 @@ export function Guide() {
     addEventListener('doc-mood', react); addEventListener('click', link);
     return () => { clearInterval(spark); removeEventListener('doc-mood', react); removeEventListener('click', link); };
   }, []);
-  const width = ask ? 440 : 350;
+  const width = ask ? 480 : 350;
   const go = (id: string) => lenis?.scrollTo(`#${id}`, { duration: 1.6 });
-  const answer = (q: string) => {
-    const hit = facts.find(f => f[0].test(q));
-    setReply(hit ? hit[2] : 'That isn’t on this site. Try projects, stack, education, books or contact.');
-    if (hit) go(hit[1]);
-    const praise = /good|great|nice|awesome|cool|love|amazing|thank|bad|worst|boring|ugly|hate/i.test(q);
-    setSad(!hit && !praise);
-    if (praise) { setEmotion(sentiment(q)); setReply(sentiment(q) === 'cry' ? 'Sorry to hear that.' : 'Thank you!'); setText(''); return; }
+  const say = (from: Msg['from'], msg: string) => setLog(l => [...l, { from, text: msg }]);
+
+  const reset = () => {
+    chat.current++;
+    setLog([hello]);
     setText('');
+    setLoading(false);
+    setSad(false);
+    setEmotion(null);
+  };
+
+  const answer = async (q: string) => {
+    if (loading) return;
+    const id = chat.current;
+    setText('');
+    setSad(false);
+    say('you', q);
+
+    if (/\b(good|great|nice|awesome|cool|love|amazing|thanks?|bad|worst|boring|ugly|hate)\b/i.test(q)) {
+      const feel = sentiment(q);
+      setEmotion(feel);
+      say('doc', feel === 'cry' ? 'Sorry to hear that.' : 'Thank you!');
+      return;
+    }
+
+    // a follow-up like "why did he build that" needs the earlier question too
+    const last = log.filter(m => m.from === 'you').at(-1)?.text;
+    const full = last && /\b(that|it|this|those|them)\b/i.test(q) ? `${last}. ${q}`.slice(-200) : q;
+    const hit = facts.find(f => f[0].test(full));
+    if (hit) go(hit[1]);
+    setLoading(true);
+    let reply = '';
+    if (API) {
+      try {
+        const res = await fetch(`${API}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: full }),
+          signal: AbortSignal.timeout(60000),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (!/i don.t know/i.test(data.answer)) reply = data.answer;
+        }
+      } catch {
+        // server is off or slow: fall back to the local facts
+      }
+    }
+    if (id !== chat.current) return; // chat was reset while waiting
+    reply = reply || (hit ? hit[2] : '');
+    setLoading(false);
+    setEmotion(reply ? 'happy' : 'cry');
+    say('doc', reply || unknown[Math.floor(Math.random() * unknown.length)]);
   };
 
   useEffect(() => {
@@ -101,8 +174,9 @@ export function Guide() {
       <div className="flex items-center gap-2">
         <button onClick={() => setHover(!hover)} aria-expanded={open} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left text-sm">
           <Eyes mood={mood} x={ex} y={ey} />
-          <span aria-live="polite" className="truncate">{running ? tour[step][1] : open ? 'Hi, I’m Doc!' : asleep ? 'Doc  z z' : 'Doc'}</span>
+          <span aria-live="polite" className="truncate">{loading ? 'Thinking…' : running ? tour[step][1] : open ? 'Hi, I’m Doc!' : asleep ? 'Doc  z z' : 'Doc'}</span>
         </button>
+        {ask && <button onClick={reset} aria-label="Reset chat" title="Reset chat" className={pill}><FaRotateRight /></button>}
         {ask && <button onClick={() => { setAsk(false); setHover(false); }} aria-label="Close" className={pill}><FaXmark /></button>}
       </div>
       <motion.div initial={false} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }} transition={ease} inert={!open} className="overflow-hidden">
@@ -114,9 +188,15 @@ export function Guide() {
           </div>
           {ask ? (
             <div data-lenis-prevent className="pt-3">
-              <p aria-live="polite" className="max-h-40 min-h-20 overflow-y-auto rounded-2xl bg-paper p-4 text-sm">{reply}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">{chips.map(c => <button key={c} onClick={() => answer(c)} className={pill}>{c}</button>)}</div>
-              <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && text.trim() && answer(text)} aria-label="Ask Doc" placeholder="Type a question, press Enter" className="mt-2 w-full rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none focus:border-blue" />
+              <div aria-live="polite" className="flex max-h-64 min-h-40 flex-col gap-2 overflow-y-auto rounded-2xl bg-paper p-3 text-sm">
+                {log.map((m, i) => (
+                  <p key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.from === 'you' ? 'self-end bg-blue text-white' : 'self-start border border-line bg-card'}`}>{m.text}</p>
+                ))}
+                {loading && <p className="self-start rounded-2xl border border-line bg-card px-3 py-2">…</p>}
+                <div ref={end} />
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">{chips.map(c => <button key={c} onClick={() => answer(c)} disabled={loading} className={pill}>{c}</button>)}</div>
+              <input value={text} maxLength={200} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && !loading && text.trim() && answer(text.trim())} aria-label="Ask Doc" placeholder="Type a question, press Enter" className="mt-2 w-full rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none focus:border-blue" />
             </div>
           ) : (
             <div className="mt-2 flex flex-wrap gap-1.5">{tour.map(([id]) => <button key={id} onClick={() => { setT(-1); go(id); }} className={pill}>{id}</button>)}</div>
